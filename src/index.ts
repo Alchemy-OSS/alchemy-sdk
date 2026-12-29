@@ -15,10 +15,13 @@ export {
 	ApiError,
 	ConnectionError,
 	isApiError,
+	STARTS_PAUSED_CODE,
 	TimeoutError,
+	userLinkOf,
 	WebhookVerificationError,
 } from "./errors";
 export type { components, operations, paths } from "./generated/api";
+export { ROUTE_METHODS, Routes } from "./generated/routes";
 export {
 	type AlchemyOptions,
 	API_KEY_ENV,
@@ -26,9 +29,11 @@ export {
 	HttpClient,
 } from "./http";
 export { LiveConnection, type LiveEvents, type LiveHandlers } from "./live";
-export type { UploadFile, WaitOptions } from "./resources";
+export type { UploadFile } from "./resources/files";
+export type { WaitOptions } from "./resources/servers";
 export type {
 	ApiPath,
+	BackupExcludeSettings,
 	ClientSocketMessage,
 	CreateServerInput,
 	GameId,

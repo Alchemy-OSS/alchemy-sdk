@@ -4,6 +4,14 @@ export class AlchemyError extends Error {
 }
 
 /**
+ * `code` of the 503 the API answers while starting servers is paused
+ * (`SERVER_STARTS_PAUSED` on the API): create, start, restart, wake,
+ * reinstall and redeploy are refused; stop, hibernate, files and backups
+ * keep working.
+ */
+export const STARTS_PAUSED_CODE = "starts_paused";
+
+/**
  * The API answered with a non-2xx status. `code` is the machine-readable
  * error code of the API (`not_found`, `rate_limited`, `agent_offline`, ...).
  */
@@ -41,6 +49,11 @@ export class ApiError extends AlchemyError {
 	get agentOffline(): boolean {
 		return this.code === "agent_offline";
 	}
+
+	/** True when the API refused to start a server because starts are paused. */
+	get startsPaused(): boolean {
+		return this.code === STARTS_PAUSED_CODE;
+	}
 }
 
 /** The request never got an answer: DNS, TLS, a dropped connection. */
@@ -66,5 +79,21 @@ export function isApiError(
 	return (
 		error instanceof ApiError &&
 		(codes.length === 0 || codes.includes(error.code))
+	);
+}
+
+/**
+ * The link an API error gives a person to act on: an approval or a
+ * checkout page (`details.approvalUrl`, `details.checkoutUrl`). Only https
+ * links are passed on; anything else is dropped.
+ */
+export function userLinkOf(details: unknown): string | undefined {
+	if (typeof details !== "object" || details === null) {
+		return undefined;
+	}
+	const { approvalUrl, checkoutUrl } = details as Record<string, unknown>;
+	return [approvalUrl, checkoutUrl].find(
+		(value): value is string =>
+			typeof value === "string" && value.startsWith("https://")
 	);
 }

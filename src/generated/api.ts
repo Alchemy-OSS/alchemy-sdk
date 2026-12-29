@@ -10,14 +10,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The caller's account */
+        /**
+         * The caller's account
+         * @description Added in API v4.
+         */
         get: operations["getApiAccount"];
         put?: never;
         post?: never;
         delete?: never;
         options?: never;
         head?: never;
-        patch?: never;
+        /**
+         * Set the time zone the account sees times in (null = automatic)
+         * @description Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        patch: operations["patchApiAccount"];
         trace?: never;
     };
     "/api/account/api-keys": {
@@ -27,10 +34,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** List API keys */
+        /**
+         * List API keys
+         * @description Session only: API keys get `403 session_required`. Added in API v4.
+         */
         get: operations["getApiAccountApiKeys"];
         put?: never;
-        /** Create an API key (returned once) */
+        /**
+         * Create an API key (returned once)
+         * @description Session only: API keys get `403 session_required`. Added in API v4.
+         */
         post: operations["postApiAccountApiKeys"];
         delete?: never;
         options?: never;
@@ -48,11 +61,17 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** Revoke an API key */
+        /**
+         * Revoke an API key
+         * @description Session only: API keys get `403 session_required`. Added in API v4.
+         */
         delete: operations["deleteApiAccountApiKeysKeyId"];
         options?: never;
         head?: never;
-        /** Rename, disable or rescope an API key */
+        /**
+         * Rename, disable or rescope an API key
+         * @description Session only: API keys get `403 session_required`. Added in API v4.
+         */
         patch: operations["patchApiAccountApiKeysKeyId"];
         trace?: never;
     };
@@ -63,7 +82,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Account-wide audit log (JSON, or CSV with format=csv) */
+        /**
+         * Account-wide audit log (JSON, or CSV with format=csv)
+         * @description Session only: API keys get `403 session_required`. Added in API v6.
+         */
         get: operations["getApiAccountAudit"];
         put?: never;
         post?: never;
@@ -82,7 +104,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Accept the current Terms, Privacy and Acceptable Use policies */
+        /**
+         * Accept the current Terms, Privacy and Acceptable Use policies
+         * @description Session only: API keys get `403 session_required`. Added in API v5.
+         */
         post: operations["postApiAccountConsent"];
         delete?: never;
         options?: never;
@@ -97,12 +122,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Account deletion status */
+        /**
+         * Account deletion status
+         * @description Session only: API keys get `403 session_required`. Added in API v5.
+         */
         get: operations["getApiAccountDeletion"];
         put?: never;
-        /** Delete the account (servers torn down now, data purged after the grace period) */
+        /**
+         * Delete the account (servers torn down now, data purged after the grace period)
+         * @description Session only: API keys get `403 session_required`. Added in API v5.
+         */
         post: operations["postApiAccountDeletion"];
-        /** Cancel a pending account deletion */
+        /**
+         * Cancel a pending account deletion
+         * @description Session only: API keys get `403 session_required`. Added in API v5.
+         */
         delete: operations["deleteApiAccountDeletion"];
         options?: never;
         head?: never;
@@ -116,7 +150,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Export all account data as JSON */
+        /**
+         * Export all account data as JSON
+         * @description Session only: API keys get `403 session_required`. Added in API v5.
+         */
         get: operations["getApiAccountExport"];
         put?: never;
         post?: never;
@@ -133,7 +170,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** The caller's signed-in sessions */
+        /**
+         * The caller's signed-in sessions
+         * @description Session only: API keys get `403 session_required`. Added in API v6.
+         */
         get: operations["getApiAccountSessions"];
         put?: never;
         post?: never;
@@ -153,7 +193,10 @@ export interface paths {
         get?: never;
         put?: never;
         post?: never;
-        /** Sign out one session */
+        /**
+         * Sign out one session
+         * @description Session only: API keys get `403 session_required`. Added in API v6.
+         */
         delete: operations["deleteApiAccountSessionsSessionId"];
         options?: never;
         head?: never;
@@ -169,7 +212,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Sign out every other session */
+        /**
+         * Sign out every other session
+         * @description Session only: API keys get `403 session_required`. Added in API v6.
+         */
         post: operations["postApiAccountSessionsRevokeOthers"];
         delete?: never;
         options?: never;
@@ -184,12 +230,21 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** SFTP credential */
+        /**
+         * SFTP credential
+         * @description Session only: API keys get `403 session_required`. Added in API v4.
+         */
         get: operations["getApiAccountSftp"];
         put?: never;
-        /** Create or rotate the SFTP password (returned once) */
+        /**
+         * Create or rotate the SFTP password (returned once)
+         * @description Session only: API keys get `403 session_required`. Added in API v4.
+         */
         post: operations["postApiAccountSftp"];
-        /** Revoke the SFTP credential */
+        /**
+         * Revoke the SFTP credential
+         * @description Session only: API keys get `403 session_required`. Added in API v4.
+         */
         delete: operations["deleteApiAccountSftp"];
         options?: never;
         head?: never;
@@ -203,11 +258,130 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Free trial status */
+        /**
+         * Trial status
+         * @description Added in API v4.
+         */
         get: operations["getApiAccountTrial"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/account/webhook": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The account webhook (null when none is set)
+         * @description Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        get: operations["getApiAccountWebhook"];
+        /**
+         * Set the account webhook or change its URL
+         * @description Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        put: operations["putApiAccountWebhook"];
+        post?: never;
+        /**
+         * Remove the account webhook
+         * @description Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        delete: operations["deleteApiAccountWebhook"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/account/webhook/deliveries": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Recent deliveries of the account webhook, newest first
+         * @description Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        get: operations["getApiAccountWebhookDeliveries"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/account/webhook/rotate-secret": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Replace the signing secret of the account webhook
+         * @description Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        post: operations["postApiAccountWebhookRotateSecret"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/account/webhook/test": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Send a signed test event to the account webhook
+         * @description Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        post: operations["postApiAccountWebhookTest"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/accounts/{userId}/server-limit": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The server limit of an account
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        get: operations["getApiAdminAccountsUserIdServerLimit"];
+        /**
+         * Raise the server limit of an account, with a reason
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        put: operations["putApiAdminAccountsUserIdServerLimit"];
+        post?: never;
+        /**
+         * Put an account back on the default server limit
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        delete: operations["deleteApiAdminAccountsUserIdServerLimit"];
         options?: never;
         head?: never;
         patch?: never;
@@ -220,7 +394,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Hetzner account capacity gauge */
+        /**
+         * Hetzner account capacity gauge
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v5.
+         */
         get: operations["getApiAdminCapacity"];
         put?: never;
         post?: never;
@@ -237,7 +414,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Fleet agents and rollouts */
+        /**
+         * Fleet agents and rollouts
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v4.
+         */
         get: operations["getApiAdminFleet"];
         put?: never;
         post?: never;
@@ -256,7 +436,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Start a staged redeploy */
+        /**
+         * Start a staged redeploy
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v4.
+         */
         post: operations["postApiAdminFleetRedeploy"];
         delete?: never;
         options?: never;
@@ -273,7 +456,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Cancel a rollout */
+        /**
+         * Cancel a rollout
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v4.
+         */
         post: operations["postApiAdminFleetRolloutsRolloutIdCancel"];
         delete?: never;
         options?: never;
@@ -290,7 +476,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Halt a rollout */
+        /**
+         * Halt a rollout
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v4.
+         */
         post: operations["postApiAdminFleetRolloutsRolloutIdHalt"];
         delete?: never;
         options?: never;
@@ -307,8 +496,131 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Resume a halted rollout */
+        /**
+         * Resume a halted rollout
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v4.
+         */
         post: operations["postApiAdminFleetRolloutsRolloutIdResume"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/price-watch": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Price watch: every item's cost, price and margin, what is paused, FX and notices
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        get: operations["getApiAdminPriceWatch"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/price-watch/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run the price watch now and accept the fetched Hetzner prices past the sanity guard
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        post: operations["postApiAdminPriceWatchAccept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/price-watch/run": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Run the price watch now
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        post: operations["postApiAdminPriceWatchRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/servers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a complimentary server (no checkout, no billing, no plan limits)
+         * @description Operator session (`ADMIN_EMAILS`), or an operator's API key with `createServers` in its scope. Added in API v7.
+         */
+        post: operations["postApiAdminServers"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/servers/{serverId}/detach": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Detach an adopted server: revoke its agent token and forget it, leaving the machine as it is
+         * @description Operator session (`ADMIN_EMAILS`), or an operator's API key with `adoptServers` in its scope. A key detaches only servers it adopted itself. Added in API v7.
+         */
+        post: operations["postApiAdminServersServerIdDetach"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/servers/{serverId}/moved": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Set the address or place of an adopted server whose machine moved (only the record changes)
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        post: operations["postApiAdminServersServerIdMoved"];
         delete?: never;
         options?: never;
         head?: never;
@@ -324,10 +636,136 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Quarantine a server's wake address (M4: auto-wake off, Floating IP off the waker) */
+        /**
+         * Quarantine a server's wake address (M4: auto-wake off, Floating IP off the waker)
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v5.
+         */
         post: operations["postApiAdminServersServerIdQuarantine"];
-        /** Lift a wake address quarantine */
+        /**
+         * Lift a wake address quarantine
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v5.
+         */
         delete: operations["deleteApiAdminServersServerIdQuarantine"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/servers/adopt": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Adopt a machine that already runs a game (never billed or deleted; the agent token is shown once)
+         * @description Operator session (`ADMIN_EMAILS`), or an operator's API key with `adoptServers` in its scope. A key detaches only servers it adopted itself. Added in API v7.
+         */
+        post: operations["postApiAdminServersAdopt"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/servers/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Providers, regions and sizes a complimentary server can be created in
+         * @description Operator session (`ADMIN_EMAILS`), or an operator's API key with `createServers` in its scope. Added in API v7.
+         */
+        get: operations["getApiAdminServersOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/staff": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The admins and whether each has an authenticator or a passkey
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        get: operations["getApiAdminStaff"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/staff/{userId}/reset-two-step": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Reset another admin's two-step sign-in after a lost device, with a reason for the audit log; it signs them out everywhere and asks to confirm every time
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        post: operations["postApiAdminStaffUserIdResetTwoStep"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/unpaid-accounts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Accounts with an unpaid invoice
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        get: operations["getApiAdminUnpaidAccounts"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/unpaid-accounts/{userId}/clear": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Clear an account's unpaid mark, with a reason for the audit log, once its invoice can no longer be paid
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        post: operations["postApiAdminUnpaidAccountsUserIdClear"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -340,8 +778,31 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Waitlist entries and counts */
+        /**
+         * Waitlist entries and counts
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v5.
+         */
         get: operations["getApiAdminWaitlist"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/xpromo/clicks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Promo click counters per day and totals
+         * @description Operator session only (`ADMIN_EMAILS`). Added in API v7.
+         */
+        get: operations["getApiAdminXpromoClicks"];
         put?: never;
         post?: never;
         delete?: never;
@@ -357,7 +818,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Games, plans, locations and platform features */
+        /**
+         * Games, plans, locations and platform features
+         * @description Added in API v1.
+         */
         get: operations["getApiCatalog"];
         put?: never;
         post?: never;
@@ -374,8 +838,31 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Minecraft versions per server type */
+        /**
+         * Minecraft versions per server type
+         * @description Added in API v4.
+         */
         get: operations["getApiCatalogMinecraftVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/catalog/value": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Value offers and whether each is in stock in each open region right now
+         * @description Added in API v7.
+         */
+        get: operations["getApiCatalogValue"];
         put?: never;
         post?: never;
         delete?: never;
@@ -391,7 +878,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Preview an invite */
+        /**
+         * Preview an invite
+         * @description Session only: API keys get `403 session_required`. Added in API v2.
+         */
         get: operations["getApiInvitesToken"];
         put?: never;
         post?: never;
@@ -410,7 +900,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Accept an invite */
+        /**
+         * Accept an invite
+         * @description Session only: API keys get `403 session_required`. Added in API v2.
+         */
         post: operations["postApiInvitesTokenAccept"];
         delete?: never;
         options?: never;
@@ -425,10 +918,73 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Legal documents and their current version */
+        /**
+         * Legal documents and their current version
+         * @description Added in API v5.
+         */
         get: operations["getApiLegal"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/servers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create a paid server for an outside customer and get its checkout (partner key; honours Idempotency-Key)
+         * @description Added in API v7.
+         */
+        post: operations["postApiPartnerServers"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/servers/{id}/cancel": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Cancel the subscription of a server the partner key created, at the end of the paid period
+         * @description Added in API v7.
+         */
+        post: operations["postApiPartnerServersIdCancel"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/partner/servers/{id}/resume": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Resume a canceled subscription before the paid period ends (partner key)
+         * @description Added in API v7.
+         */
+        post: operations["postApiPartnerServersIdResume"];
         delete?: never;
         options?: never;
         head?: never;
@@ -442,7 +998,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Live stock per plan and location */
+        /**
+         * Live stock per plan and location
+         * @description Added in API v5.
+         */
         get: operations["getApiPlansAvailability"];
         put?: never;
         post?: never;
@@ -459,7 +1018,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Public server status */
+        /**
+         * Public server status
+         * @description Added in API v4.
+         */
         get: operations["getApiPublicServersLabel"];
         put?: never;
         post?: never;
@@ -476,7 +1038,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Status badge */
+        /**
+         * Status badge
+         * @description Added in API v4.
+         */
         get: operations["getApiPublicServersLabelBadgeSvg"];
         put?: never;
         post?: never;
@@ -495,7 +1060,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Wake a sleeping public server */
+        /**
+         * Wake a sleeping public server
+         * @description Added in API v4.
+         */
         post: operations["postApiPublicServersLabelWake"];
         delete?: never;
         options?: never;
@@ -510,10 +1078,16 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Owned and shared servers */
+        /**
+         * Owned and shared servers
+         * @description Added in API v1.
+         */
         get: operations["getApiServers"];
         put?: never;
-        /** Create a server */
+        /**
+         * Create a server
+         * @description Added in API v1.
+         */
         post: operations["postApiServers"];
         delete?: never;
         options?: never;
@@ -530,21 +1104,21 @@ export interface paths {
         };
         /**
          * Get a server
-         * @description Requires any access to the server.
+         * @description Requires any access to the server. Added in API v1.
          */
         get: operations["getApiServersId"];
         put?: never;
         post?: never;
         /**
          * Delete a server
-         * @description Requires permission: delete.
+         * @description Requires permission: delete. Added in API v1.
          */
         delete: operations["deleteApiServersId"];
         options?: never;
         head?: never;
         /**
          * Update settings, subdomain, ports, SFTP, public status
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v1.
          */
         patch: operations["patchApiServersId"];
         trace?: never;
@@ -558,12 +1132,36 @@ export interface paths {
         };
         /**
          * Activity log
-         * @description Requires any access to the server.
+         * @description Requires any access to the server. Added in API v1.
          */
         get: operations["getApiServersIdActivity"];
         put?: never;
         post?: never;
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/addons/{addonId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Turn an add-on on
+         * @description Requires permission: settings, billing. Added in API v7.
+         */
+        post: operations["postApiServersIdAddonsAddonId"];
+        /**
+         * Turn an add-on off
+         * @description Requires permission: settings, billing. Added in API v7.
+         */
+        delete: operations["deleteApiServersIdAddonsAddonId"];
         options?: never;
         head?: never;
         patch?: never;
@@ -580,13 +1178,57 @@ export interface paths {
         put?: never;
         /**
          * Server admin assistant (AI SDK UI message stream)
-         * @description Requires any access to the server.
+         * @description Requires any access to the server. Added in API v1.
          */
         post: operations["postApiServersIdAi"];
         delete?: never;
         options?: never;
         head?: never;
         patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/backup-storage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Backup space: allowance, local and offsite usage, retention rule and extra GB
+         * @description Requires permission: backups. Added in API v7.
+         */
+        get: operations["getApiServersIdBackupStorage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Set the retention rule of offsite copies and whether scheduled backups are copied offsite
+         * @description Requires permission: settings. Added in API v7.
+         */
+        patch: operations["patchApiServersIdBackupStorage"];
+        trace?: never;
+    };
+    "/api/servers/{id}/backup-storage/backups/{backupId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Mark a backup as kept so the retention rule never removes it
+         * @description Requires permission: backups. Added in API v7.
+         */
+        patch: operations["patchApiServersIdBackupStorageBackupsBackupId"];
         trace?: never;
     };
     "/api/servers/{id}/backups": {
@@ -598,13 +1240,13 @@ export interface paths {
         };
         /**
          * Local and offsite backups
-         * @description Requires permission: backups.
+         * @description Requires permission: backups. Added in API v1.
          */
         get: operations["getApiServersIdBackups"];
         put?: never;
         /**
          * Create a backup
-         * @description Requires permission: backups.
+         * @description Requires permission: backups. Added in API v1.
          */
         post: operations["postApiServersIdBackups"];
         delete?: never;
@@ -625,7 +1267,7 @@ export interface paths {
         post?: never;
         /**
          * Delete a backup
-         * @description Requires permission: backups.
+         * @description Requires permission: backups. Added in API v1.
          */
         delete: operations["deleteApiServersIdBackupsBackupId"];
         options?: never;
@@ -642,7 +1284,7 @@ export interface paths {
         };
         /**
          * Download an offsite backup (302)
-         * @description Requires permission: backups.
+         * @description Requires permission: backups. Added in API v4.
          */
         get: operations["getApiServersIdBackupsBackupIdDownload"];
         put?: never;
@@ -664,7 +1306,7 @@ export interface paths {
         put?: never;
         /**
          * Copy a local backup offsite
-         * @description Requires permission: backups.
+         * @description Requires permission: backups. Added in API v4.
          */
         post: operations["postApiServersIdBackupsBackupIdOffsite"];
         delete?: never;
@@ -684,9 +1326,33 @@ export interface paths {
         put?: never;
         /**
          * Restore a backup
-         * @description Requires permission: backups.
+         * @description Requires permission: backups. Added in API v1.
          */
         post: operations["postApiServersIdBackupsBackupIdRestore"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/backups/exclude": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What backups leave out
+         * @description Requires permission: backups. Added in API v7.
+         */
+        get: operations["getApiServersIdBackupsExclude"];
+        /**
+         * Change what backups leave out
+         * @description Requires permission: backups. Added in API v7.
+         */
+        put: operations["putApiServersIdBackupsExclude"];
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -704,7 +1370,7 @@ export interface paths {
         put?: never;
         /**
          * Reopen the checkout of an unpaid server
-         * @description Requires permission: billing.
+         * @description Requires permission: billing. Added in API v2.
          */
         post: operations["postApiServersIdCheckout"];
         delete?: never;
@@ -724,7 +1390,7 @@ export interface paths {
         put?: never;
         /**
          * Run a console command
-         * @description Requires permission: console.write.
+         * @description Requires permission: console.write. Added in API v1.
          */
         post: operations["postApiServersIdCommand"];
         delete?: never;
@@ -742,7 +1408,7 @@ export interface paths {
         };
         /**
          * Console scrollback
-         * @description Requires permission: console.read.
+         * @description Requires permission: console.read. Added in API v1.
          */
         get: operations["getApiServersIdConsole"];
         put?: never;
@@ -762,9 +1428,109 @@ export interface paths {
         };
         /**
          * Recent crash incidents with matched causes
-         * @description Requires permission: console.read.
+         * @description Requires permission: console.read. Added in API v7.
          */
         get: operations["getApiServersIdCrashes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/datapacks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Installed datapacks of the active world
+         * @description Requires permission: mods. Added in API v7.
+         */
+        get: operations["getApiServersIdDatapacks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/datapacks/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Install or update a datapack
+         * @description Requires permission: mods. Added in API v7.
+         */
+        post: operations["postApiServersIdDatapacksInstall"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/datapacks/projects/{projectId}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Datapack versions for the server's Minecraft version
+         * @description Requires permission: mods. Added in API v7.
+         */
+        get: operations["getApiServersIdDatapacksProjectsProjectIdVersions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/datapacks/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remove a datapack
+         * @description Requires permission: mods. Added in API v7.
+         */
+        post: operations["postApiServersIdDatapacksRemove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/datapacks/search": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Search datapacks
+         * @description Requires permission: mods. Added in API v7.
+         */
+        get: operations["getApiServersIdDatapacksSearch"];
         put?: never;
         post?: never;
         delete?: never;
@@ -782,13 +1548,13 @@ export interface paths {
         };
         /**
          * Subdomain and custom domains
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v4.
          */
         get: operations["getApiServersIdDomains"];
         put?: never;
         /**
          * Add a custom domain
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v4.
          */
         post: operations["postApiServersIdDomains"];
         delete?: never;
@@ -809,7 +1575,7 @@ export interface paths {
         post?: never;
         /**
          * Remove a custom domain
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v4.
          */
         delete: operations["deleteApiServersIdDomainsHost"];
         options?: never;
@@ -828,7 +1594,7 @@ export interface paths {
         put?: never;
         /**
          * Verify a custom domain now
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v4.
          */
         post: operations["postApiServersIdDomainsHostVerify"];
         delete?: never;
@@ -848,7 +1614,7 @@ export interface paths {
         put?: never;
         /**
          * Accept the game's EULA
-         * @description Requires permission: power.
+         * @description Requires permission: power. Added in API v5.
          */
         post: operations["postApiServersIdEula"];
         delete?: never;
@@ -866,7 +1632,7 @@ export interface paths {
         };
         /**
          * List a directory
-         * @description Requires permission: files.read.
+         * @description Requires permission: files.read. Added in API v1.
          */
         get: operations["getApiServersIdFiles"];
         put?: never;
@@ -888,7 +1654,7 @@ export interface paths {
         put?: never;
         /**
          * Change mode
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesChmod"];
         delete?: never;
@@ -908,7 +1674,7 @@ export interface paths {
         put?: never;
         /**
          * Compress into an archive
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesCompress"];
         delete?: never;
@@ -926,12 +1692,12 @@ export interface paths {
         };
         /**
          * Read a text file
-         * @description Requires permission: files.read.
+         * @description Requires permission: files.read. Added in API v1.
          */
         get: operations["getApiServersIdFilesContent"];
         /**
          * Write a text file
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         put: operations["putApiServersIdFilesContent"];
         post?: never;
@@ -952,7 +1718,7 @@ export interface paths {
         put?: never;
         /**
          * Copy
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesCopy"];
         delete?: never;
@@ -972,7 +1738,7 @@ export interface paths {
         put?: never;
         /**
          * Delete
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesDelete"];
         delete?: never;
@@ -990,7 +1756,7 @@ export interface paths {
         };
         /**
          * Download a file
-         * @description Requires permission: files.read.
+         * @description Requires permission: files.read. Added in API v1.
          */
         get: operations["getApiServersIdFilesDownload"];
         put?: never;
@@ -1012,7 +1778,7 @@ export interface paths {
         put?: never;
         /**
          * Extract an archive
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesExtract"];
         delete?: never;
@@ -1032,7 +1798,7 @@ export interface paths {
         put?: never;
         /**
          * Create a directory
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesMkdir"];
         delete?: never;
@@ -1052,7 +1818,7 @@ export interface paths {
         put?: never;
         /**
          * Download a URL onto the server
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesPull"];
         delete?: never;
@@ -1072,7 +1838,7 @@ export interface paths {
         put?: never;
         /**
          * Rename or move
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesRename"];
         delete?: never;
@@ -1090,7 +1856,7 @@ export interface paths {
         };
         /**
          * Search files by name and content
-         * @description Requires permission: files.read.
+         * @description Requires permission: files.read. Added in API v7.
          */
         get: operations["getApiServersIdFilesSearch"];
         put?: never;
@@ -1112,7 +1878,7 @@ export interface paths {
         put?: never;
         /**
          * Upload files (multipart field `files`)
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesUpload"];
         delete?: never;
@@ -1132,7 +1898,7 @@ export interface paths {
         put?: never;
         /**
          * Hibernate (scale to zero)
-         * @description Requires permission: power.
+         * @description Requires permission: power. Added in API v1.
          */
         post: operations["postApiServersIdHibernate"];
         delete?: never;
@@ -1150,7 +1916,7 @@ export interface paths {
         };
         /**
          * Provisioning jobs (summaries)
-         * @description Requires any access to the server.
+         * @description Requires any access to the server. Added in API v1.
          */
         get: operations["getApiServersIdJobs"];
         put?: never;
@@ -1170,7 +1936,7 @@ export interface paths {
         };
         /**
          * Provisioning job with its log
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v3.
          */
         get: operations["getApiServersIdJobsJobId"];
         put?: never;
@@ -1190,7 +1956,7 @@ export interface paths {
         };
         /**
          * Members and invites
-         * @description Requires the server owner.
+         * @description Requires permission: members. Added in API v2.
          */
         get: operations["getApiServersIdMembers"];
         put?: never;
@@ -1213,14 +1979,14 @@ export interface paths {
         post?: never;
         /**
          * Remove a member (or leave with `me`)
-         * @description Requires any access to the server.
+         * @description Requires any access to the server. Added in API v2.
          */
         delete: operations["deleteApiServersIdMembersMemberId"];
         options?: never;
         head?: never;
         /**
          * Change a member's permissions
-         * @description Requires the server owner.
+         * @description Requires permission: members. Added in API v2.
          */
         patch: operations["patchApiServersIdMembersMemberId"];
         trace?: never;
@@ -1236,7 +2002,7 @@ export interface paths {
         put?: never;
         /**
          * Invite a member
-         * @description Requires the server owner.
+         * @description Requires permission: members. Added in API v2.
          */
         post: operations["postApiServersIdMembersInvites"];
         delete?: never;
@@ -1257,9 +2023,57 @@ export interface paths {
         post?: never;
         /**
          * Revoke an invite
-         * @description Requires the server owner.
+         * @description Requires permission: members. Added in API v2.
          */
         delete: operations["deleteApiServersIdMembersInvitesInviteId"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/members/transfer": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The pending ownership transfer (the owner and the member it is offered to)
+         * @description Requires any access to the server. Added in API v7.
+         */
+        get: operations["getApiServersIdMembersTransfer"];
+        put?: never;
+        /**
+         * Offer ownership of the server to a member
+         * @description Requires the server owner. Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        post: operations["postApiServersIdMembersTransfer"];
+        /**
+         * Cancel an ownership transfer (the owner) or decline it (the member it is offered to)
+         * @description Requires any access to the server. Added in API v7.
+         */
+        delete: operations["deleteApiServersIdMembersTransfer"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/members/transfer/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Accept ownership of the server
+         * @description Requires any access to the server. Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        post: operations["postApiServersIdMembersTransferAccept"];
+        delete?: never;
         options?: never;
         head?: never;
         patch?: never;
@@ -1274,7 +2088,7 @@ export interface paths {
         };
         /**
          * Metrics history and insights
-         * @description Requires permission: console.read.
+         * @description Requires permission: console.read. Added in API v4.
          */
         get: operations["getApiServersIdMetrics"];
         put?: never;
@@ -1294,7 +2108,7 @@ export interface paths {
         };
         /**
          * Modpack versions
-         * @description Requires permission: mods.
+         * @description Requires permission: mods. Added in API v4.
          */
         get: operations["getApiServersIdModpacksSourcePackIdVersions"];
         put?: never;
@@ -1316,7 +2130,7 @@ export interface paths {
         put?: never;
         /**
          * Install a modpack
-         * @description Requires permission: mods, power.
+         * @description Requires permission: mods, power. Added in API v4.
          */
         post: operations["postApiServersIdModpacksInstall"];
         delete?: never;
@@ -1336,7 +2150,7 @@ export interface paths {
         put?: never;
         /**
          * Check memory and disk for a modpack
-         * @description Requires permission: mods.
+         * @description Requires permission: mods. Added in API v4.
          */
         post: operations["postApiServersIdModpacksPreflight"];
         delete?: never;
@@ -1354,7 +2168,7 @@ export interface paths {
         };
         /**
          * Search modpacks
-         * @description Requires permission: mods.
+         * @description Requires permission: mods. Added in API v4.
          */
         get: operations["getApiServersIdModpacksSearch"];
         put?: never;
@@ -1374,7 +2188,7 @@ export interface paths {
         };
         /**
          * Installed mods and plugins
-         * @description Requires permission: mods.
+         * @description Requires permission: mods. Added in API v2.
          */
         get: operations["getApiServersIdMods"];
         put?: never;
@@ -1396,7 +2210,7 @@ export interface paths {
         put?: never;
         /**
          * Install a mod or plugin
-         * @description Requires permission: mods.
+         * @description Requires permission: mods. Added in API v2.
          */
         post: operations["postApiServersIdModsInstall"];
         delete?: never;
@@ -1414,7 +2228,7 @@ export interface paths {
         };
         /**
          * Mod versions
-         * @description Requires permission: mods.
+         * @description Requires permission: mods. Added in API v2.
          */
         get: operations["getApiServersIdModsProjectsProjectIdVersions"];
         put?: never;
@@ -1436,7 +2250,7 @@ export interface paths {
         put?: never;
         /**
          * Remove a mod or plugin
-         * @description Requires permission: mods.
+         * @description Requires permission: mods. Added in API v2.
          */
         post: operations["postApiServersIdModsRemove"];
         delete?: never;
@@ -1454,7 +2268,7 @@ export interface paths {
         };
         /**
          * Search mods and plugins
-         * @description Requires permission: mods.
+         * @description Requires permission: mods. Added in API v2.
          */
         get: operations["getApiServersIdModsSearch"];
         put?: never;
@@ -1474,13 +2288,13 @@ export interface paths {
         };
         /**
          * Notification channels
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v3.
          */
         get: operations["getApiServersIdNotifications"];
         put?: never;
         /**
          * Add a channel
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v3.
          */
         post: operations["postApiServersIdNotifications"];
         delete?: never;
@@ -1501,14 +2315,14 @@ export interface paths {
         post?: never;
         /**
          * Delete a channel
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v3.
          */
         delete: operations["deleteApiServersIdNotificationsNid"];
         options?: never;
         head?: never;
         /**
          * Update a channel
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v3.
          */
         patch: operations["patchApiServersIdNotificationsNid"];
         trace?: never;
@@ -1524,7 +2338,7 @@ export interface paths {
         put?: never;
         /**
          * Send a test notification
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v3.
          */
         post: operations["postApiServersIdNotificationsNidTest"];
         delete?: never;
@@ -1543,10 +2357,74 @@ export interface paths {
         get?: never;
         put?: never;
         /**
-         * Change plan (ends a trial)
-         * @description Requires permission: billing.
+         * Change plan
+         * @description Requires permission: billing. Added in API v2.
          */
         post: operations["postApiServersIdPlan"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/plan-addons": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The server's extra memory and extra servers, what they cost and what can be added
+         * @description Requires the server owner. Added in API v7.
+         */
+        get: operations["getApiServersIdPlanAddons"];
+        /**
+         * Set the extra memory and the number of extra servers; the owner confirms the quoted amount (a checkout URL is returned for the first unit)
+         * @description Requires the server owner. Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        put: operations["putApiServersIdPlanAddons"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/plan-addons/quote": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * What a change of extra memory and extra servers costs now, prorated to the end of the billing period; nothing is changed
+         * @description Requires the server owner. Added in API v7.
+         */
+        post: operations["postApiServersIdPlanAddonsQuote"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/plan-addons/servers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Create one of the extra servers the server has paid for, on the same plan and location
+         * @description Requires the server owner. Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        post: operations["postApiServersIdPlanAddonsServers"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1562,7 +2440,7 @@ export interface paths {
         };
         /**
          * Online players
-         * @description Requires permission: players.
+         * @description Requires permission: players. Added in API v2.
          */
         get: operations["getApiServersIdPlayers"];
         put?: never;
@@ -1584,7 +2462,7 @@ export interface paths {
         put?: never;
         /**
          * Kick, ban, op, whitelist
-         * @description Requires permission: players.
+         * @description Requires permission: players. Added in API v2.
          */
         post: operations["postApiServersIdPlayersAction"];
         delete?: never;
@@ -1602,7 +2480,7 @@ export interface paths {
         };
         /**
          * Ops, whitelist and ban lists
-         * @description Requires permission: players.
+         * @description Requires permission: players. Added in API v2.
          */
         get: operations["getApiServersIdPlayersLists"];
         put?: never;
@@ -1624,7 +2502,7 @@ export interface paths {
         put?: never;
         /**
          * Start, stop, restart or kill
-         * @description Requires permission: power.
+         * @description Requires permission: power. Added in API v1.
          */
         post: operations["postApiServersIdPower"];
         delete?: never;
@@ -1644,7 +2522,7 @@ export interface paths {
         put?: never;
         /**
          * Redeploy the VM
-         * @description Requires permission: power.
+         * @description Requires permission: power. Added in API v1.
          */
         post: operations["postApiServersIdRedeploy"];
         delete?: never;
@@ -1664,7 +2542,7 @@ export interface paths {
         put?: never;
         /**
          * Reinstall the game
-         * @description Requires permission: power.
+         * @description Requires permission: power. Added in API v1.
          */
         post: operations["postApiServersIdReinstall"];
         delete?: never;
@@ -1682,13 +2560,13 @@ export interface paths {
         };
         /**
          * List schedules
-         * @description Requires permission: schedules.
+         * @description Requires permission: schedules. Added in API v2.
          */
         get: operations["getApiServersIdSchedules"];
         put?: never;
         /**
          * Create a schedule
-         * @description Requires permission: schedules.
+         * @description Requires permission: schedules. Added in API v2.
          */
         post: operations["postApiServersIdSchedules"];
         delete?: never;
@@ -1709,14 +2587,14 @@ export interface paths {
         post?: never;
         /**
          * Delete a schedule
-         * @description Requires permission: schedules.
+         * @description Requires permission: schedules. Added in API v2.
          */
         delete: operations["deleteApiServersIdSchedulesScheduleId"];
         options?: never;
         head?: never;
         /**
          * Update a schedule
-         * @description Requires permission: schedules.
+         * @description Requires permission: schedules. Added in API v2.
          */
         patch: operations["patchApiServersIdSchedulesScheduleId"];
         trace?: never;
@@ -1732,7 +2610,7 @@ export interface paths {
         put?: never;
         /**
          * Run a schedule now
-         * @description Requires permission: schedules.
+         * @description Requires permission: schedules. Added in API v2.
          */
         post: operations["postApiServersIdSchedulesScheduleIdRun"];
         delete?: never;
@@ -1750,11 +2628,195 @@ export interface paths {
         };
         /**
          * SFTP connection details
-         * @description Requires permission: files.read.
+         * @description Requires permission: files.read. Added in API v4.
          */
         get: operations["getApiServersIdSftp"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/source-mods": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Plugin framework, plugins and catalog of a Source game
+         * @description Requires permission: mods. Added in API v7.
+         */
+        get: operations["getApiServersIdSourceMods"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/source-mods/admins": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Game admins
+         * @description Requires permission: mods. Added in API v7.
+         */
+        get: operations["getApiServersIdSourceModsAdmins"];
+        /**
+         * Save the game admins
+         * @description Requires permission: mods. Added in API v7.
+         */
+        put: operations["putApiServersIdSourceModsAdmins"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/source-mods/catalog/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Install or update a catalog entry
+         * @description Requires permission: mods. Added in API v7.
+         */
+        post: operations["postApiServersIdSourceModsCatalogInstall"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/source-mods/catalog/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remove a catalog entry
+         * @description Requires permission: mods. Added in API v7.
+         */
+        post: operations["postApiServersIdSourceModsCatalogRemove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/source-mods/framework/install": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Install or update the plugin framework
+         * @description Requires permission: mods. Added in API v7.
+         */
+        post: operations["postApiServersIdSourceModsFrameworkInstall"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/source-mods/framework/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Remove the plugin framework and its plugins
+         * @description Requires permission: mods. Added in API v7.
+         */
+        post: operations["postApiServersIdSourceModsFrameworkRemove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/source-mods/plugins/refresh": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Load plugin changes on a running server
+         * @description Requires permission: mods. Added in API v7.
+         */
+        post: operations["postApiServersIdSourceModsPluginsRefresh"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/source-mods/plugins/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Delete a plugin
+         * @description Requires permission: mods. Added in API v7.
+         */
+        post: operations["postApiServersIdSourceModsPluginsRemove"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/source-mods/plugins/toggle": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Switch a plugin on or off
+         * @description Requires permission: mods. Added in API v7.
+         */
+        post: operations["postApiServersIdSourceModsPluginsToggle"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1770,10 +2832,78 @@ export interface paths {
         };
         /**
          * Live stats
-         * @description Requires permission: console.read.
+         * @description Requires permission: console.read. Added in API v1.
          */
         get: operations["getApiServersIdStats"];
         put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/steam-updates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Steam game update settings
+         * @description Requires permission: settings. Added in API v7.
+         */
+        get: operations["getApiServersIdSteamUpdates"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /**
+         * Change auto update on start and the beta branch
+         * @description Requires permission: settings. Added in API v7.
+         */
+        patch: operations["patchApiServersIdSteamUpdates"];
+        trace?: never;
+    };
+    "/api/servers/{id}/steam-updates/update": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Update the game now (restarts a running server)
+         * @description Requires permission: power. Added in API v7.
+         */
+        post: operations["postApiServersIdSteamUpdatesUpdate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/unresponsive": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * What happens when the server stops answering
+         * @description Requires permission: settings. Added in API v7.
+         */
+        get: operations["getApiServersIdUnresponsive"];
+        /**
+         * Set what happens when the server stops answering
+         * @description Requires permission: settings. Added in API v7.
+         */
+        put: operations["putApiServersIdUnresponsive"];
         post?: never;
         delete?: never;
         options?: never;
@@ -1790,13 +2920,13 @@ export interface paths {
         };
         /**
          * Configured and last-run version
-         * @description Requires permission: settings.
+         * @description Requires permission: settings. Added in API v4.
          */
         get: operations["getApiServersIdVersion"];
         put?: never;
         /**
          * Change software or version
-         * @description Requires permission: settings, power.
+         * @description Requires permission: settings, power. Added in API v4.
          */
         post: operations["postApiServersIdVersion"];
         delete?: never;
@@ -1816,7 +2946,7 @@ export interface paths {
         put?: never;
         /**
          * Wake from hibernation
-         * @description Requires permission: power.
+         * @description Requires permission: power. Added in API v1.
          */
         post: operations["postApiServersIdWake"];
         delete?: never;
@@ -1834,7 +2964,7 @@ export interface paths {
         };
         /**
          * List worlds
-         * @description Requires permission: files.read.
+         * @description Requires permission: files.read. Added in API v4.
          */
         get: operations["getApiServersIdWorlds"];
         put?: never;
@@ -1857,7 +2987,7 @@ export interface paths {
         post?: never;
         /**
          * Delete a world
-         * @description Requires permission: files.write.
+         * @description Requires permission: files.write. Added in API v4.
          */
         delete: operations["deleteApiServersIdWorldsName"];
         options?: never;
@@ -1876,7 +3006,7 @@ export interface paths {
         put?: never;
         /**
          * Switch the active world
-         * @description Requires permission: files.write, power.
+         * @description Requires permission: files.write, power. Added in API v4.
          */
         post: operations["postApiServersIdWorldsActivate"];
         delete?: never;
@@ -1896,7 +3026,7 @@ export interface paths {
         put?: never;
         /**
          * Export a world to a zip
-         * @description Requires permission: files.read, files.write.
+         * @description Requires permission: files.read, files.write. Added in API v4.
          */
         post: operations["postApiServersIdWorldsDownload"];
         delete?: never;
@@ -1916,7 +3046,7 @@ export interface paths {
         put?: never;
         /**
          * Import an uploaded world
-         * @description Requires permission: files.write, power.
+         * @description Requires permission: files.write, power. Added in API v4.
          */
         post: operations["postApiServersIdWorldsImport"];
         delete?: never;
@@ -1936,7 +3066,7 @@ export interface paths {
         put?: never;
         /**
          * Regenerate a world
-         * @description Requires permission: files.write, power.
+         * @description Requires permission: files.write, power. Added in API v4.
          */
         post: operations["postApiServersIdWorldsReset"];
         delete?: never;
@@ -1954,7 +3084,7 @@ export interface paths {
         };
         /**
          * Live console, stats and events (WebSocket; `?ticket=` for non-browser clients)
-         * @description Requires any access to the server.
+         * @description Requires any access to the server. Added in API v1.
          */
         get: operations["getApiServersIdWs"];
         put?: never;
@@ -1972,7 +3102,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Platform status and uptime history */
+        /**
+         * Platform status and uptime history
+         * @description Added in API v6.
+         */
         get: operations["getApiStatus"];
         put?: never;
         post?: never;
@@ -1989,7 +3122,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Check a vanity subdomain */
+        /**
+         * Check a vanity subdomain
+         * @description Added in API v4.
+         */
         get: operations["getApiSubdomainsLabelAvailable"];
         put?: never;
         post?: never;
@@ -2008,7 +3144,10 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Join the waitlist for a sold-out plan or coming-soon region */
+        /**
+         * Join the waitlist for a plan sold out in a location
+         * @description Added in API v5.
+         */
         post: operations["postApiWaitlist"];
         delete?: never;
         options?: never;
@@ -2025,8 +3164,51 @@ export interface paths {
         };
         get?: never;
         put?: never;
-        /** Short-lived WebSocket ticket */
+        /**
+         * Short-lived WebSocket ticket
+         * @description Added in API v4.
+         */
         post: operations["postApiWsTicket"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/xpromo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * The Renown promo one Alchemy surface shows now
+         * @description Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        get: operations["getApiXpromo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/xpromo/clicks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Count a promo click (per UTC day, surface and campaign only)
+         * @description Session only: API keys get `403 session_required`. Added in API v7.
+         */
+        post: operations["postApiXpromoClicks"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2040,7 +3222,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Liveness */
+        /**
+         * Liveness
+         * @description Added in API v3.
+         */
         get: operations["getHealthLive"];
         put?: never;
         post?: never;
@@ -2057,7 +3242,10 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        /** Readiness (503 when not ready) */
+        /**
+         * Readiness (503 when not ready)
+         * @description Added in API v3.
+         */
         get: operations["getHealthReady"];
         put?: never;
         post?: never;
@@ -2080,6 +3268,12 @@ export interface components {
         };
         AcceptTermsInput: {
             version: components["schemas"]["LegalVersion"];
+        };
+        AcceptTransferResponse: {
+            checkoutUrl?: string;
+            serverId: string;
+            /** @enum {string} */
+            status?: "completed" | "awaiting_payment";
         };
         AccountAuditEntryDto: {
             actor: {
@@ -2130,6 +3324,7 @@ export interface components {
             deletion?: components["schemas"]["AccountDeletionStatusDto"];
             isAdmin: boolean;
             security?: components["schemas"]["AccountSecurityDto"];
+            timeZone?: string | null;
             trial: components["schemas"]["TrialStatusDto"];
             user: {
                 email: string;
@@ -2147,6 +3342,7 @@ export interface components {
                 name: string;
                 termsAcceptedAt: string | null;
                 termsVersion: string | null;
+                timeZone: string | null;
             };
             activity: {
                 actor?: {
@@ -2191,9 +3387,24 @@ export interface components {
             servers: components["schemas"]["GameServerDto"][];
             trial: components["schemas"]["TrialStatusDto"];
         };
+        AccountPreferencesInput: {
+            timeZone: components["schemas"]["TimeZone"] | null;
+        };
         AccountSecurityDto: {
             backupCodesRemaining: number | null;
             twoFactorEnabled: boolean;
+        };
+        AccountServerLimitDto: {
+            defaultMaxServers: number;
+            maxServers: number;
+            raised: {
+                maxServers: number;
+                reason: string;
+                updatedAt: string;
+                updatedBy: string;
+            } | null;
+            servers: number;
+            userId: string;
         };
         AccountSessionDto: {
             client: components["schemas"]["SessionClient"];
@@ -2208,6 +3419,42 @@ export interface components {
         };
         AccountSessionsResponse: {
             sessions: components["schemas"]["AccountSessionDto"][];
+        };
+        AccountWebhookDeliveriesResponse: {
+            deliveries: components["schemas"]["AccountWebhookDelivery"][];
+        };
+        AccountWebhookDelivery: {
+            attempts: number;
+            createdAt: string;
+            event: components["schemas"]["AccountWebhookEvent"];
+            id: string;
+            lastError: string | null;
+            nextAttemptAt: string | null;
+            occurredAt: string;
+            sentAt: string | null;
+            serverId: string;
+            /** @enum {string} */
+            status: "pending" | "sent" | "failed";
+        };
+        AccountWebhookDto: {
+            createdAt: string;
+            id: string;
+            lastDeliveredAt: string | null;
+            lastError: string | null;
+            targetPreview: string;
+            updatedAt: string;
+        };
+        /** @enum {string} */
+        AccountWebhookEvent: "server.created" | "server.deployed" | "billing.paid" | "billing.renewed" | "billing.past_due" | "billing.canceled" | "billing.refunded" | "server.suspended" | "server.deleted";
+        AccountWebhookInput: {
+            url: string;
+        };
+        AccountWebhookResponse: {
+            webhook: components["schemas"]["AccountWebhookDto"] | null;
+        };
+        AccountWebhookTestResponse: {
+            error: string | null;
+            ok: boolean;
         };
         ActivateWorldInput: {
             /** @default true */
@@ -2238,6 +3485,78 @@ export interface components {
         AddCustomDomainInput: {
             host: components["schemas"]["CustomDomainHost"];
         };
+        /** @enum {string} */
+        AddonPayWith: "plan" | "credits";
+        AddonPrices: {
+            priceHourlyCents: number;
+            priceMonthlyCents: number;
+        };
+        AdminCreateServerInput: {
+            /** @constant */
+            acceptEula?: true;
+            gameId: components["schemas"]["GameId"];
+            /** @default open */
+            inbound?: components["schemas"]["ServerInbound"];
+            name: string;
+            provider: components["schemas"]["AdminServerProvider"];
+            region: string;
+            size: string;
+            /** @default {} */
+            variables?: {
+                [key: string]: string;
+            };
+        };
+        AdminServerOptions: {
+            providers: components["schemas"]["AdminServerProviderOptions"][];
+        };
+        /** @enum {string} */
+        AdminServerProvider: "azure" | "hetzner";
+        AdminServerProviderOptions: {
+            id: components["schemas"]["AdminServerProvider"];
+            label: string;
+            regions: components["schemas"]["AdminServerRegion"][];
+            sizes: components["schemas"]["AdminServerSize"][];
+        };
+        AdminServerRegion: {
+            id: string;
+            label: string;
+            sizes: string[];
+        };
+        AdminServerSize: {
+            id: string;
+            memoryMb: number;
+            planId: string;
+            vcpu: number;
+        };
+        AdoptedPort: {
+            port: number;
+            /** @enum {string} */
+            protocol: "tcp" | "udp";
+        };
+        AdoptServerInput: {
+            /** @constant */
+            acceptEula?: true;
+            fileOwner?: string;
+            gameId: components["schemas"]["GameId"];
+            /** Format: ipv4 */
+            ipv4: string;
+            location: components["schemas"]["LocationId"];
+            name: string;
+            note?: string;
+            ownerUserId: string;
+            planId?: components["schemas"]["PlanId"];
+            ports?: components["schemas"]["AdoptedPort"][];
+            region?: string;
+            unit: string;
+            /** @default {} */
+            variables?: {
+                [key: string]: string;
+            };
+        };
+        AdoptServerResponse: {
+            agentToken: string;
+            serverId: string;
+        };
         AgentInfo: {
             buildId: string | null;
             connectedAt: string;
@@ -2249,6 +3568,8 @@ export interface components {
             snat?: components["schemas"]["SnatStatus"] | null;
             version: string;
         };
+        /** @enum {string} */
+        AlchemyXpromoSurface: "alchemy-tf2-wizard" | "alchemy-tf2-panel" | "alchemy-dashboard-banner";
         ApiKeyDto: {
             createdAt: string;
             enabled: boolean;
@@ -2260,16 +3581,28 @@ export interface components {
             start: string | null;
         };
         ApiKeyScope: {
+            /** @constant */
+            adoptServers?: true;
+            createServers?: {
+                max: number;
+            };
             /** @default false */
             ownerKey: boolean;
+            partner?: components["schemas"]["PartnerScope"];
             permissions: unknown;
-            serverIds: "*" | string[];
+            serverIds: "*" | "created" | string[];
         };
         ApiKeyScopeInput: {
+            /** @constant */
+            adoptServers?: true;
+            createServers?: {
+                max: number;
+            };
             /** @default false */
             ownerKey?: boolean;
+            partner?: components["schemas"]["PartnerScope"];
             permissions: components["schemas"]["Permission"][];
-            serverIds: "*" | string[];
+            serverIds: "*" | "created" | string[];
         };
         ApiKeysResponse: {
             keys: components["schemas"]["ApiKeyDto"][];
@@ -2277,6 +3610,7 @@ export interface components {
         AutoWake: {
             enabled: boolean;
         };
+        BackInMinutes: number | null;
         Backup: {
             createdAt: number;
             error?: unknown;
@@ -2287,6 +3621,18 @@ export interface components {
             sizeBytes: number;
             /** @enum {string} */
             status: "creating" | "ready" | "failed" | "restoring";
+        };
+        BackupExcludePattern: string;
+        /** @enum {string} */
+        BackupExcludePresetId: "logs" | "crash-reports" | "map-tiles" | "caches";
+        BackupExcludeResponse: {
+            settings: components["schemas"]["BackupExcludeSettings"];
+        };
+        BackupExcludeSettings: unknown;
+        BackupExcludeSettingsInput: {
+            patterns?: components["schemas"]["BackupExcludePattern"][];
+            /** @default [] */
+            presets?: components["schemas"]["BackupExcludePresetId"][];
         };
         /** @enum {string} */
         BackupLocation: "local" | "remote" | "both";
@@ -2312,11 +3658,52 @@ export interface components {
         };
         /** @enum {string} */
         BackupRecordStatus: "creating" | "ready" | "failed" | "restoring" | "uploading" | "fetching";
+        BackupRetentionRule: components["schemas"]["KeepLastRule"] | components["schemas"]["DailyWeeklyRule"];
         BackupsResponse: {
             agentOnline: boolean;
             backups: components["schemas"]["BackupRecordDto"][];
             offsite: components["schemas"]["OffsiteBackupSummary"];
         };
+        BackupStorageAddon: {
+            available: boolean;
+            centsPerGbMonth: number;
+            maxGb: number | null;
+            payModes: components["schemas"]["AddonPayWith"][];
+            payWith: components["schemas"]["AddonPayWith"] | null;
+            reason: components["schemas"]["BackupStorageUnavailable"] | null;
+        };
+        BackupStorageAllowance: {
+            extraGb: number;
+            includedGb: number | null;
+            keptBackups: number;
+            totalGb: number | null;
+        };
+        BackupStorageDto: {
+            addon?: components["schemas"]["BackupStorageAddon"];
+            allowance: components["schemas"]["BackupStorageAllowance"];
+            autoOffsite: boolean;
+            full: boolean;
+            keptBackupIds: string[];
+            offsite: {
+                enabled: boolean;
+                reason: ("not_configured" | "agent_outdated" | "plan_no_slots") | null;
+            };
+            retention: components["schemas"]["BackupRetentionRule"];
+            retentionDays: number;
+            retentionWouldRemove: string[];
+            usage: {
+                local: {
+                    bytes: number;
+                    count: number;
+                };
+                offsite: {
+                    bytes: number;
+                    count: number;
+                };
+            };
+        };
+        /** @enum {string} */
+        BackupStorageUnavailable: "trial" | "not_offered";
         BadgeQuery: {
             /**
              * @default flat
@@ -2341,7 +3728,10 @@ export interface components {
         CapacityLevel: "ok" | "alert" | "refuse" | "unknown";
         /** @enum {string} */
         CapacityResource: "servers" | "primary_ips" | "floating_ips" | "volumes" | "volume_gb" | "firewalls";
+        /** @enum {string} */
+        CatalogKind: "plugin" | "extension" | "library" | "configs";
         ChangePlanInput: {
+            extraStorageGb?: number;
             planId: components["schemas"]["PlanId"];
         };
         ChangePlanResponse: {
@@ -2370,6 +3760,19 @@ export interface components {
             checkoutUrl: string;
             server: components["schemas"]["GameServerDto"];
         };
+        ClearUnpaidAccountInput: {
+            invoices: {
+                orderId: string | null;
+                /** Format: date-time */
+                since: string;
+                subscriptionId: string;
+            }[];
+            reason: string;
+        };
+        ClearUnpaidAccountResponse: {
+            cleared: number;
+            stillUnpaid: boolean;
+        };
         ClientSocketMessage: {
             command: string;
             /** @constant */
@@ -2381,6 +3784,13 @@ export interface components {
         } | {
             /** @constant */
             type: "ping";
+        };
+        ComplimentaryServerDto: {
+            inbound?: components["schemas"]["ServerInbound"];
+            inboundApplied?: boolean;
+            provider: components["schemas"]["AdminServerProvider"];
+            region: string;
+            size: string;
         };
         /** @enum {string} */
         ComponentStatus: "operational" | "degraded" | "outage";
@@ -2419,6 +3829,8 @@ export interface components {
             action?: components["schemas"]["CrashAction"];
             advice: string;
             id: string;
+            /** @enum {string} */
+            javaRuntime?: "java8" | "java16" | "java17" | "java21" | "java25";
             title: string;
         };
         CrashSummaryDto: {
@@ -2441,6 +3853,16 @@ export interface components {
         CreateBackupInput: {
             name: string;
             offsite?: boolean;
+        };
+        CreateExtraServerInput: {
+            /** @constant */
+            acceptEula?: true;
+            gameId: components["schemas"]["GameId"];
+            name: string;
+            /** @default {} */
+            variables?: {
+                [key: string]: string;
+            };
         };
         CreateInviteInput: {
             /** Format: email */
@@ -2465,12 +3887,16 @@ export interface components {
             steps: components["schemas"]["ScheduleStepInput"][];
             /** @default UTC */
             timezone?: components["schemas"]["TimeZone"];
+            trigger?: components["schemas"]["ScheduleTrigger"];
         };
         CreateServerInput: {
             /** @constant */
             acceptEula?: true;
+            /** @enum {string} */
+            capacityTier?: "value" | "performance";
             gameId: components["schemas"]["GameId"];
-            location: components["schemas"]["LocationId"];
+            /** @default hel1 */
+            location?: components["schemas"]["LocationId"];
             name: string;
             planId: components["schemas"]["PlanId"];
             staticIp?: boolean;
@@ -2499,6 +3925,39 @@ export interface components {
         CustomDomainHost: string;
         /** @enum {string} */
         CustomDomainStatus: "pending" | "verified" | "misconfigured" | "failed";
+        DailyWeeklyRule: {
+            dailyDays: number;
+            /** @constant */
+            kind: "daily-weekly";
+            weeklyWeeks: number;
+        };
+        DatapackSearchQuery: {
+            /** @default 20 */
+            limit?: number;
+            /** @default 0 */
+            offset?: number;
+            /** @default  */
+            query?: string;
+            /** @default relevance */
+            sort?: components["schemas"]["ModSort"];
+        };
+        DatapackSearchResponse: {
+            hits: components["schemas"]["ModSearchHit"][];
+            limit: number;
+            offset: number;
+            target: components["schemas"]["DatapackTarget"];
+            totalHits: number;
+        };
+        DatapackTarget: {
+            directory: string;
+            gameVersion: string | null;
+            world: string;
+        };
+        DetachServerResponse: {
+            /** @constant */
+            detached: true;
+            serverId: string;
+        };
         DiskLevel: 85 | 95 | 98;
         DnsRecordGuidance: {
             name: string;
@@ -2516,6 +3975,7 @@ export interface components {
         };
         /** @enum {string} */
         EgressStatus: "active" | "missing" | "unknown";
+        ExternalRef: string;
         ExtraPort: {
             label: string;
             port: number;
@@ -2569,9 +4029,11 @@ export interface components {
             hostKeyFingerprint?: components["schemas"]["HostKeyFingerprint"] | null;
             lastSeenAt: string | null;
             location: string;
+            machineGone?: boolean;
             name: string;
             outdated: boolean;
             ownerEmail: string | null;
+            ownerPriority?: boolean;
             planId: string;
             serverId: string;
             slug: string;
@@ -2668,17 +4130,22 @@ export interface components {
             outdatedOnly?: boolean;
             serverIds?: string[];
         };
+        /** @enum {string} */
+        FrameworkPackageId: "metamod" | "sourcemod" | "counterstrikesharp";
         FsSearchResult: {
             matches: components["schemas"]["FileSearchMatch"][];
             scanned: number;
             truncated: boolean;
         };
         /** @enum {string} */
-        GameId: "minecraft-java" | "minecraft-bedrock" | "tf2" | "cs2";
+        GameId: "minecraft-java" | "minecraft-bedrock" | "tf2" | "cs2" | "gmod" | "l4d2" | "rust" | "valheim" | "palworld" | "terraria" | "satisfactory" | "project-zomboid" | "cs16" | "kf2" | "core-keeper" | "css" | "dods" | "hl2dm" | "l4d" | "black-mesa" | "fof" | "insurgency" | "doi" | "7dtd" | "unturned" | "barotrauma" | "czero" | "dod" | "tfc" | "hldm" | "opfor" | "ricochet" | "dmc" | "svencoop" | "hldms" | "pvkii" | "bb2" | "quake-live" | "ns2" | "dystopia" | "openarena" | "red-eclipse" | "ark" | "avorion" | "vein" | "necesse" | "rising-world" | "mcv" | "iosoccer" | "factorio" | "mindustry" | "luanti" | "vintage-story" | "action-source" | "day-of-dragons" | "chivalry" | "base-defense" | "jabroni-brawl" | "warfork" | "aoc" | "arma-reforger" | "harsh-doorstop" | "nuclear-option" | "survive-the-nights" | "project-cars" | "xonotic" | "mta" | "openttd" | "urbanterror" | "cs2d" | "tes3mp" | "freeciv" | "nwn" | "skyrim-together" | "veloren" | "stickybots" | "ns2-combat" | "tf2c" | "pf2" | "ddnet";
         GameServerDto: {
             access?: components["schemas"]["ServerAccess"];
+            addons?: components["schemas"]["ServerAddonDto"][];
+            adopted?: boolean;
             agentConnected: boolean;
             agentOutdated?: boolean;
+            autoBackupOnSleep?: boolean;
             autoHibernate: {
                 enabled: boolean;
                 idleMinutes: number;
@@ -2690,11 +4157,20 @@ export interface components {
                 mode: "subscription" | "usage" | "free";
                 subscriptionId: string | null;
             };
+            /** @enum {string} */
+            capacityTier?: "value" | "performance";
+            complimentary?: components["schemas"]["ComplimentaryServerDto"] | null;
             connectAddress: string | null;
+            cpu?: {
+                shared: boolean;
+                vcpu?: number;
+            };
             createdAt: string;
             eula?: components["schemas"]["ServerEulaDto"] | null;
+            externalRef?: string;
             extraPorts?: components["schemas"]["ExtraPort"][];
             gameId: components["schemas"]["GameId"];
+            group?: string | null;
             hostname: string | null;
             id: string;
             ipv4: string | null;
@@ -2702,6 +4178,7 @@ export interface components {
             lastCrash?: components["schemas"]["CrashSummaryDto"] | null;
             lastSeenAt: string | null;
             location: components["schemas"]["LocationId"];
+            machineGone?: boolean;
             name: string;
             pendingPlanId?: components["schemas"]["PlanId"] | null;
             planId: components["schemas"]["PlanId"];
@@ -2725,7 +4202,7 @@ export interface components {
             };
         };
         /** @enum {string} */
-        GrantablePermission: "console.read" | "console.write" | "power" | "files.read" | "files.write" | "backups" | "settings" | "schedules" | "players" | "mods";
+        GrantablePermission: "console.read" | "console.write" | "power" | "files.read" | "files.write" | "backups" | "settings" | "schedules" | "players" | "mods" | "members";
         HealthLiveDto: {
             /** @constant */
             ok: true;
@@ -2738,6 +4215,7 @@ export interface components {
             agentsOutdated?: number;
             draining: boolean;
             mongo: {
+                lastBackupAt?: string | null;
                 latencyMs: number | null;
                 ok: boolean;
             };
@@ -2752,8 +4230,9 @@ export interface components {
                 lastTickAt: string | null;
             };
             state: {
+                inUse?: boolean;
                 kind: string;
-                lastBackupAt: string | null;
+                lastBackupAt?: string | null;
             };
             usage: {
                 pendingOlderThan1h: number;
@@ -2771,16 +4250,33 @@ export interface components {
             name: components["schemas"]["WorldName"];
             path: string;
         };
+        InstallDatapackInput: {
+            projectId: string;
+            replaces?: string;
+            versionId?: string;
+        };
+        InstallDatapackResponse: {
+            datapack: components["schemas"]["InstalledDatapack"];
+            reloadRequired: boolean;
+        };
+        InstalledDatapack: {
+            fileName: string;
+            folder: boolean;
+            modifiedAt: number;
+            modrinth: components["schemas"]["ModrinthRef"] | null;
+            path: string;
+            sizeBytes: number;
+        };
+        InstalledDatapacksResponse: {
+            datapacks: components["schemas"]["InstalledDatapack"][];
+            reason: string | null;
+            target: components["schemas"]["DatapackTarget"] | null;
+        };
         InstalledMod: {
             disabled: boolean;
             fileName: string;
             modifiedAt: number;
-            modrinth: {
-                projectId: string;
-                title: string;
-                versionId: string;
-                versionNumber: string;
-            } | null;
+            modrinth: components["schemas"]["ModrinthRef"] | null;
             path: string;
             sizeBytes: number;
             source?: {
@@ -2824,12 +4320,35 @@ export interface components {
             mod: components["schemas"]["InstalledMod"];
             restartRequired: boolean;
         };
+        InstallSourceFrameworkResponse: {
+            notes: string[];
+            packages: {
+                id: components["schemas"]["FrameworkPackageId"];
+                name: string;
+                version: string;
+            }[];
+            restartRequired: boolean;
+        };
+        InstallSourcePluginInput: {
+            catalogId: string;
+        };
+        InstallSourcePluginResponse: {
+            alsoInstalled: string[];
+            catalogId: string;
+            files: number;
+            kept: string[];
+            name: string;
+            restartRequired: boolean;
+            skipped: string[];
+            version: string;
+        };
         InviteDto: {
             createdAt: string;
             email: string;
             expiresAt: string;
             id: string;
             invitedBy: string;
+            manageable?: boolean;
             permissions: components["schemas"]["GrantablePermission"][];
             status: components["schemas"]["InviteStatus"];
         };
@@ -2884,12 +4403,21 @@ export interface components {
             gameId?: components["schemas"]["GameId"];
             location: components["schemas"]["LocationId"];
             planId?: components["schemas"]["PlanId"];
-            reason: components["schemas"]["WaitlistReason"];
+            /** @enum {string} */
+            reason: "sold_out" | "signups_paused";
             turnstileToken?: components["schemas"]["TurnstileToken"];
         };
         JoinWaitlistResponse: {
             /** @constant */
             ok: true;
+        };
+        KeepBackupInput: {
+            keep: boolean;
+        };
+        KeepLastRule: {
+            count: number;
+            /** @constant */
+            kind: "keep-last";
         };
         /** @enum {string} */
         LegalDocumentId: "terms" | "privacy" | "acceptable-use" | "refunds";
@@ -2904,13 +4432,18 @@ export interface components {
             version: string;
         };
         LegalVersion: string;
+        ListServersQuery: {
+            externalRef?: components["schemas"]["ExternalRef"];
+        };
         /** @enum {string} */
-        LocationId: "fsn1" | "nbg1" | "hel1" | "ash" | "hil" | "sin";
+        LocationId: "fsn1" | "nbg1" | "hel1" | "ash" | "hil" | "sin" | "southeastasia" | "eastasia" | "malaysiawest" | "indonesiacentral" | "japaneast" | "centralindia" | "australiaeast" | "swedencentral" | "westeurope" | "eastus" | "northcentralus" | "westus2";
+        MaxDelayMinutes: number;
         MemberDto: {
             createdAt: string;
             email: string;
             id: string;
             image: string | null;
+            manageable?: boolean;
             name: string;
             permissions: components["schemas"]["GrantablePermission"][];
             role: components["schemas"]["MemberRole"];
@@ -2919,6 +4452,7 @@ export interface components {
         /** @enum {string} */
         MemberRole: "owner" | "member";
         MembersResponse: {
+            grantable?: components["schemas"]["GrantablePermission"][];
             invites: components["schemas"]["InviteDto"][];
             members: components["schemas"]["MemberDto"][];
         };
@@ -2998,6 +4532,8 @@ export interface components {
             url: string;
         };
         /** @enum {string} */
+        ModFramework: "sourcemod" | "counterstrikesharp";
+        /** @enum {string} */
         ModKind: "plugin" | "mod";
         ModpackHit: {
             author: string;
@@ -3065,6 +4601,12 @@ export interface components {
         ModpackVersionsResponse: {
             versions: components["schemas"]["ModpackVersion"][];
         };
+        ModrinthRef: {
+            projectId: string;
+            title: string;
+            versionId: string;
+            versionNumber: string;
+        };
         ModSearchHit: {
             author: string;
             categories: string[];
@@ -3130,6 +4672,17 @@ export interface components {
         ModVersionsResponse: {
             versions: components["schemas"]["ModVersion"][];
         };
+        MoveAdoptedServerInput: {
+            /** Format: ipv4 */
+            ipv4?: string;
+            location?: components["schemas"]["LocationId"];
+            region?: string;
+        };
+        MoveAdoptedServerResponse: {
+            ipv4: string | null;
+            location: components["schemas"]["LocationId"];
+            serverId: string;
+        };
         NotificationChannelDto: {
             createdAt: string;
             disabledReason: ("too_many_failures" | "creator_lost_permission") | null;
@@ -3192,8 +4745,128 @@ export interface components {
             slots: number;
             slotsUsed: number;
         };
+        OwnershipTransferDto: {
+            expiresAt: string;
+            fromName: string;
+            fromUserId: string;
+            payment?: components["schemas"]["TransferPayment"];
+            startedAt: string;
+            toEmail: string;
+            toName: string;
+            toUserId: string;
+        };
+        OwnershipTransferResponse: {
+            blocked?: string | null;
+            outcome?: components["schemas"]["TransferOutcome"];
+            transfer: components["schemas"]["OwnershipTransferDto"] | null;
+        };
+        PartnerCheckoutInput: {
+            /** @constant */
+            acceptEula?: true;
+            /** Format: uri */
+            cancelUrl: string;
+            /** @enum {string} */
+            capacityTier?: "value" | "performance";
+            customerEmail: string;
+            externalRef: components["schemas"]["ExternalRef"];
+            gameId: components["schemas"]["GameId"];
+            /** @default hel1 */
+            location?: components["schemas"]["LocationId"];
+            name: string;
+            planId: components["schemas"]["PlanId"];
+            /** Format: uri */
+            successUrl: string;
+            /** @default {} */
+            variables?: {
+                [key: string]: string;
+            };
+        };
+        PartnerScope: {
+            returnOrigins: string[];
+        };
+        PartnerSubscriptionResponse: {
+            cancelAtPeriodEnd: boolean;
+            currentPeriodEnd: string | null;
+            serverId: string;
+        };
         /** @enum {string} */
-        Permission: "console.read" | "console.write" | "power" | "files.read" | "files.write" | "backups" | "settings" | "schedules" | "players" | "mods" | "billing" | "delete";
+        Permission: "console.read" | "console.write" | "power" | "files.read" | "files.write" | "backups" | "settings" | "schedules" | "players" | "mods" | "members" | "billing" | "delete";
+        /** @enum {string} */
+        PlanAddonChargeKind: "none" | "free" | "hourly" | "checkout" | "next_invoice" | "refund";
+        PlanAddonQuoteLine: {
+            /** @enum {string} */
+            addonId: "extra-memory" | "extra-servers";
+            afterQuantity: number;
+            beforeQuantity: number;
+            dueNowCents: number;
+            kind: components["schemas"]["PlanAddonChargeKind"];
+            monthlyChangeCents: number;
+            periodEnd: string | null;
+        };
+        PlanAddonsApplyInput: {
+            acceptedDueNowCents: number;
+            extraMemoryGb: number;
+            extraServers: number;
+            /** @default [] */
+            removeServerIds?: string[];
+        };
+        PlanAddonsApplyResult: {
+            checkoutUrl: string | null;
+            state: components["schemas"]["PlanAddonsDto"];
+        };
+        PlanAddonsDto: {
+            /** @enum {string} */
+            billing: "subscription" | "usage" | "none";
+            extraMemory: {
+                available: boolean;
+                gb: number;
+                hourlyCentsPerGb: number;
+                maxGb: number;
+                monthlyCentsPerGb: number;
+                offered?: boolean;
+                periodEnd: string | null;
+                stepGb: number;
+                unavailableReason: string | null;
+            };
+            extraServerOf: string | null;
+            extraServers: {
+                available: boolean;
+                count: number;
+                max: number;
+                monthlyCentsEach: number;
+                offered?: boolean;
+                periodEnd: string | null;
+                servers: {
+                    id: string;
+                    name: string;
+                    status: string;
+                }[];
+                unavailableReason: string | null;
+            };
+            monthlyCents: number;
+            pendingCheckout: boolean;
+        };
+        PlanAddonsInput: {
+            extraMemoryGb: number;
+            extraServers: number;
+            /** @default [] */
+            removeServerIds?: string[];
+        };
+        PlanAddonsQuote: {
+            after: {
+                extraMemoryGb: number;
+                extraServers: number;
+                monthlyCents: number;
+            };
+            before: {
+                extraMemoryGb: number;
+                extraServers: number;
+                monthlyCents: number;
+            };
+            dueNowCents: number;
+            hourlyCents: number;
+            lines: components["schemas"]["PlanAddonQuoteLine"][];
+        };
         PlanAvailabilityResponse: {
             checkedAt: string | null;
             plans: {
@@ -3204,6 +4877,11 @@ export interface components {
         };
         /** @enum {string} */
         PlanId: "spark" | "ember" | "blaze" | "inferno" | "titan" | "colossus";
+        PlanPrices: {
+            priceHibernatedHourlyCents: number;
+            priceHourlyCents: number;
+            priceMonthlyCents: number;
+        };
         PlatformComponentDto: {
             id: components["schemas"]["PlatformComponentId"];
             label: string;
@@ -3268,6 +4946,16 @@ export interface components {
         PowerAction: "start" | "stop" | "restart" | "kill";
         /** @enum {string} */
         PowerState: "installing" | "starting" | "running" | "stopping" | "stopped" | "crashed";
+        PriceBook: {
+            addons: {
+                [key: string]: components["schemas"]["AddonPrices"];
+            };
+            plans: {
+                [key: string]: components["schemas"]["PlanPrices"];
+            };
+            publishedAt: string;
+            version: number;
+        };
         /** @enum {string} */
         ProvisionAction: "deploy" | "hibernate" | "wake" | "destroy" | "redeploy";
         /** @enum {string} */
@@ -3315,12 +5003,26 @@ export interface components {
             /** @enum {string} */
             status: "queued" | "already_waking" | "running" | "rejected" | "rate_limited";
         };
+        RemoveDatapackInput: {
+            fileName: string;
+        };
+        RemoveDatapackResponse: {
+            /** @constant */
+            ok: true;
+        };
         RemoveModInput: {
             fileName: string;
         };
         RequestAccountDeletionInput: {
             confirmEmail: string;
             reason?: string;
+        };
+        ResetStaffInput: {
+            reason: string;
+        };
+        ResetStaffResponse: {
+            /** @constant */
+            ok: true;
         };
         ResetWorldInput: {
             /** @default true */
@@ -3331,6 +5033,20 @@ export interface components {
         RevokeOtherSessionsResponse: {
             revoked: number;
         };
+        RotateAccountWebhookSecretResponse: {
+            signingSecret: string;
+        };
+        SaveSourceAdminsInput: {
+            admins: components["schemas"]["SourceAdminInput"][];
+        };
+        SaveSourceAdminsResponse: {
+            admins: components["schemas"]["SourceAdmin"][];
+            path: string;
+            reloaded: boolean;
+            unmanaged: number;
+        };
+        /** @enum {string} */
+        ScheduleAfterOutcome: "success" | "failure" | "any";
         ScheduleCreator: {
             id: string;
             name: string;
@@ -3348,6 +5064,8 @@ export interface components {
             serverId: string;
             steps: components["schemas"]["ScheduleStep"][];
             timezone: string;
+            trigger?: components["schemas"]["ScheduleTrigger"];
+            triggerDropped?: number;
             updatedAt: string;
         };
         /** @enum {string} */
@@ -3381,11 +5099,15 @@ export interface components {
             /** @default Scheduled {date} {time} */
             nameTemplate: string;
             offsite?: boolean;
+            onlyIfChanged?: boolean;
             /** @constant */
             type: "backup";
         } | {
             /** @constant */
             type: "hibernate";
+        } | {
+            /** @constant */
+            type: "steam_update";
         } | {
             /** @constant */
             type: "wake";
@@ -3407,11 +5129,15 @@ export interface components {
             /** @default Scheduled {date} {time} */
             nameTemplate?: string;
             offsite?: boolean;
+            onlyIfChanged?: boolean;
             /** @constant */
             type: "backup";
         } | {
             /** @constant */
             type: "hibernate";
+        } | {
+            /** @constant */
+            type: "steam_update";
         } | {
             /** @constant */
             type: "wake";
@@ -3420,9 +5146,38 @@ export interface components {
             /** @constant */
             type: "wait";
         };
+        ScheduleTrigger: {
+            /** @constant */
+            kind: "cron";
+        } | {
+            event: components["schemas"]["ScheduleTriggerEvent"];
+            /** @constant */
+            kind: "event";
+        } | {
+            delaySeconds?: number;
+            /** @constant */
+            kind: "after";
+            on: components["schemas"]["ScheduleAfterOutcome"];
+            scheduleId: string;
+        } | {
+            at: string;
+            /** @constant */
+            kind: "once";
+        };
+        /** @enum {string} */
+        ScheduleTriggerEvent: "server_started" | "server_stopped" | "server_crashed" | "player_joined" | "player_left" | "server_empty" | "first_player";
         ServerAccess: {
             permissions: components["schemas"]["Permission"][];
             role: components["schemas"]["MemberRole"];
+        };
+        ServerAddonDto: {
+            available: boolean;
+            dataDiskGb?: number;
+            id: string;
+            on: boolean;
+            pending: boolean;
+            quantity?: number;
+            unavailableReason?: string;
         };
         ServerEulaDto: {
             acceptedAt: string | null;
@@ -3430,6 +5185,9 @@ export interface components {
             required: boolean;
             url: string;
         };
+        ServerGroupInput: string | null;
+        /** @enum {string} */
+        ServerInbound: "open" | "closed";
         ServerSocketMessage: {
             consoleLines: string[];
             server: components["schemas"]["GameServerDto"];
@@ -3505,6 +5263,14 @@ export interface components {
         };
         /** @enum {string} */
         SessionClient: "web" | "native" | "extension" | "unknown";
+        SetAccountServerLimitInput: {
+            maxServers: number;
+            reason: string;
+        };
+        SetAccountWebhookResponse: {
+            signingSecret: string | null;
+            webhook: components["schemas"]["AccountWebhookDto"];
+        };
         SftpCredentialCreatedDto: {
             credential: components["schemas"]["SftpCredentialDto"];
             password: string;
@@ -3526,6 +5292,100 @@ export interface components {
         };
         /** @enum {string} */
         SnatStatus: "active" | "missing" | "off" | "unknown";
+        SourceAdmin: {
+            /** @default  */
+            flags: string;
+            /** @default 0 */
+            immunity: number;
+            /** @default  */
+            name: string;
+            role: components["schemas"]["SourceAdminRole"];
+            steamId64: string;
+        };
+        SourceAdminInput: {
+            /** @default  */
+            flags?: string;
+            /** @default 0 */
+            immunity?: number;
+            /** @default  */
+            name?: string;
+            role: components["schemas"]["SourceAdminRole"];
+            steamId64: string;
+        };
+        /** @enum {string} */
+        SourceAdminRole: "root" | "admin" | "reserved" | "custom";
+        SourceAdminsResponse: {
+            admins: components["schemas"]["SourceAdmin"][];
+            path: string;
+            unmanaged: number;
+        };
+        SourceCatalogItem: {
+            description: string;
+            homepage: string;
+            id: string;
+            installedVersion: string | null;
+            kind: components["schemas"]["CatalogKind"];
+            licence: string | null;
+            name: string;
+            requires: string[];
+            sizeBytes: number;
+            version: string;
+        };
+        SourceFrameworkPackage: {
+            id: components["schemas"]["FrameworkPackageId"];
+            installed: boolean;
+            latestVersion: string | null;
+            name: string;
+            version: string | null;
+        };
+        SourceModsResponse: {
+            catalog: components["schemas"]["SourceCatalogItem"][];
+            framework: {
+                installed: boolean;
+                name: string;
+                packages: components["schemas"]["SourceFrameworkPackage"][];
+                updateAvailable: boolean;
+            } | null;
+            plugins: components["schemas"]["SourcePlugin"][];
+            reason: string | null;
+            target: components["schemas"]["SourceModTarget"] | null;
+        };
+        SourceModTarget: {
+            addonsDir: string;
+            disabledDir: string;
+            framework: components["schemas"]["ModFramework"];
+            frameworkDir: string;
+            gameDir: string | null;
+            pluginsDir: string;
+        };
+        SourcePlugin: {
+            disabled: boolean;
+            modifiedAt: number;
+            name: string;
+            path: string;
+            sizeBytes: number;
+        };
+        SourcePluginNameInput: {
+            name: string;
+        };
+        StaffListDto: {
+            members: components["schemas"]["StaffMemberDto"][];
+        };
+        StaffMemberDto: {
+            email: string;
+            id: string | null;
+            methods: components["schemas"]["StaffMethods"];
+            name: string | null;
+            you: boolean;
+        };
+        StaffMethods: {
+            authenticator: boolean;
+            passkey: boolean;
+        };
+        StartTransferInput: {
+            confirmName: string;
+            memberId: string;
+        };
         Stats: {
             cpuPercent: number;
             diskTotalBytes: number;
@@ -3541,6 +5401,48 @@ export interface components {
             timestamp: number;
             uptimeSeconds: number;
         };
+        SteamBetaCapability: {
+            /** @constant */
+            kind: "name";
+            publicName: string;
+        } | {
+            branch: string;
+            /** @constant */
+            kind: "switch";
+        };
+        SteamBranch: string;
+        SteamUpdateNowResponse: {
+            restarting: boolean;
+            validates: boolean;
+        };
+        /** @enum {string} */
+        SteamUpdatePolicy: "immediate" | "when_empty" | "map_change" | "empty_or_delay" | "manual";
+        SteamUpdatesDto: {
+            autoUpdateSwitch: boolean;
+            beta: components["schemas"]["SteamBetaCapability"] | null;
+            detection: {
+                detectedAt: string | null;
+                installedVersion: string | null;
+                lastCheckedAt: string | null;
+                latestVersion: string | null;
+                scheduledFor: string | null;
+                supported: boolean;
+                updateAvailable: boolean;
+            };
+            settings: {
+                autoUpdate: boolean;
+                backInMinutes: number | null;
+                branch: string;
+                maxDelayMinutes: number;
+                policy: components["schemas"]["SteamUpdatePolicy"];
+                warnAtMinutes: number[];
+                warnMessage: string;
+            };
+            updatePending: boolean;
+            updateRequestedAt: string | null;
+            /** @enum {string} */
+            validate: "always" | "none" | "once";
+        };
         Subdomain: string;
         SubdomainAvailability: {
             available: boolean;
@@ -3549,6 +5451,28 @@ export interface components {
             reason: ("invalid" | "reserved" | "taken") | null;
         };
         TimeZone: string;
+        ToggleSourcePluginInput: {
+            disabled: boolean;
+            name: string;
+        };
+        TransferOutcome: {
+            at: string;
+            /** @enum {string} */
+            status: "completed" | "canceled" | "declined" | "expired";
+            toName: string;
+            toUserId: string;
+        };
+        TransferPayment: {
+            amountCents: number;
+            /** @enum {string} */
+            interval: "month" | "hour";
+            kind: components["schemas"]["TransferPaymentKind"];
+            status: components["schemas"]["TransferPaymentStatus"];
+        };
+        /** @enum {string} */
+        TransferPaymentKind: "subscription" | "usage";
+        /** @enum {string} */
+        TransferPaymentStatus: "offered" | "awaiting_payment";
         TrialStatusDto: {
             eligible: boolean;
             freeHoursRemaining: number;
@@ -3557,10 +5481,39 @@ export interface components {
             serverId: string | null;
         };
         TurnstileToken: string;
+        UnpaidAccountsResponse: {
+            accounts: {
+                email: string | null;
+                invoices: {
+                    orderId: string | null;
+                    reason: string;
+                    since: string;
+                    subscriptionId: string;
+                }[];
+                name: string | null;
+                userId: string;
+            }[];
+        };
+        /** @enum {string} */
+        UnresponsiveAction: "off" | "notify" | "restart";
+        UnresponsiveSettingsDto: {
+            action: components["schemas"]["UnresponsiveAction"];
+            agentSupported: boolean;
+            failedChecks: number;
+            startupGraceSeconds: number;
+            windowSeconds: number;
+        };
+        UnresponsiveSettingsInput: {
+            action: components["schemas"]["UnresponsiveAction"];
+        };
         UpdateApiKeyInput: {
             enabled?: boolean;
             name?: string;
             scope?: components["schemas"]["ApiKeyScopeInput"];
+        };
+        UpdateBackupStorageInput: {
+            autoOffsite?: boolean;
+            retention?: components["schemas"]["BackupRetentionRule"];
         };
         UpdateMemberInput: {
             permissions: components["schemas"]["GrantablePermission"][];
@@ -3578,14 +5531,18 @@ export interface components {
             onlyWhenEmpty?: boolean;
             steps?: components["schemas"]["ScheduleStepInput"][];
             timezone?: components["schemas"]["TimeZone"];
+            trigger?: components["schemas"]["ScheduleTrigger"];
         };
         UpdateServerInput: {
+            autoBackupOnSleep?: boolean;
             autoHibernate?: {
                 enabled: boolean;
                 idleMinutes: number;
             };
             autoWake?: components["schemas"]["AutoWake"];
             extraPorts?: components["schemas"]["ExtraPortInput"][];
+            group?: components["schemas"]["ServerGroupInput"];
+            inbound?: components["schemas"]["ServerInbound"];
             name?: string;
             publicStatus?: components["schemas"]["PublicStatusSettingsInput"];
             sftpEnabled?: boolean;
@@ -3595,10 +5552,41 @@ export interface components {
                 [key: string]: string;
             };
         };
+        UpdateSteamSettingsInput: {
+            autoUpdate?: boolean;
+            backInMinutes?: components["schemas"]["BackInMinutes"];
+            branch?: components["schemas"]["SteamBranch"];
+            maxDelayMinutes?: components["schemas"]["MaxDelayMinutes"];
+            policy?: components["schemas"]["SteamUpdatePolicy"];
+            warnAtMinutes?: components["schemas"]["WarnAtMinutes"];
+            warnMessage?: components["schemas"]["WarnMessage"];
+        };
         UptimeDay: {
             date: string;
             uptimePct: number | null;
             worst: components["schemas"]["ComponentStatus"] | null;
+        };
+        ValueOfferDto: {
+            memoryMb: number;
+            name: string;
+            planId: components["schemas"]["PlanId"];
+            priceMonthlyCents: number;
+            vcpu: number;
+            volumeGb: number;
+        };
+        ValueStockEntry: {
+            inStock: boolean;
+            location: components["schemas"]["LocationId"];
+            ovhVps?: {
+                datacenter: string | null;
+                reason: string | null;
+            };
+            planId: components["schemas"]["PlanId"];
+        };
+        ValueStockResponse: {
+            checkedAt: string;
+            offers: components["schemas"]["ValueOfferDto"][];
+            stock: components["schemas"]["ValueStockEntry"][];
         };
         /** @enum {string} */
         VersionChannel: "release" | "snapshot" | "beta";
@@ -3613,7 +5601,7 @@ export interface components {
             reason: components["schemas"]["WaitlistReason"];
         };
         /** @enum {string} */
-        WaitlistReason: "region_coming_soon" | "sold_out";
+        WaitlistReason: "region_coming_soon" | "signups_paused" | "sold_out";
         WaitlistResponse: {
             counts: {
                 count: number;
@@ -3630,6 +5618,8 @@ export interface components {
             serverId: string;
             zone: string;
         };
+        WarnAtMinutes: number[];
+        WarnMessage: string;
         WorldInfo: {
             active: boolean;
             dimensionPaths: string[];
@@ -3656,6 +5646,46 @@ export interface components {
             ticket: string;
             url: string;
         };
+        XpromoCampaign: string;
+        XpromoClickInput: {
+            campaign: components["schemas"]["XpromoCampaign"];
+            surface: components["schemas"]["AlchemyXpromoSurface"];
+        };
+        XpromoClickTotalsQuery: {
+            /** @default 30 */
+            days?: number;
+        };
+        XpromoClickTotalsResponse: {
+            days: {
+                campaign: string;
+                count: number;
+                day: string;
+                surface: string;
+            }[];
+            since: string;
+            totals: {
+                campaign: string;
+                count: number;
+                surface: string;
+            }[];
+        };
+        XpromoPromoDto: {
+            body: string;
+            campaign: string;
+            cta: string;
+            headline: string;
+            loud: boolean;
+            surface: components["schemas"]["AlchemyXpromoSurface"];
+            url: string;
+        };
+        XpromoQuery: {
+            surface: components["schemas"]["AlchemyXpromoSurface"];
+        };
+        XpromoResponse: {
+            promo: components["schemas"]["XpromoPromoDto"] | null;
+            /** @enum {string} */
+            source: "renown" | "bundled";
+        };
     };
     responses: never;
     parameters: never;
@@ -3673,6 +5703,45 @@ export interface operations {
             cookie?: never;
         };
         requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    patchApiAccount: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountPreferencesInput"];
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -4331,6 +6400,338 @@ export interface operations {
             };
         };
     };
+    getApiAccountWebhook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountWebhookResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    putApiAccountWebhook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AccountWebhookInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SetAccountWebhookResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    deleteApiAccountWebhook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiAccountWebhookDeliveries: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountWebhookDeliveriesResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiAccountWebhookRotateSecret: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RotateAccountWebhookSecretResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiAccountWebhookTest: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountWebhookTestResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiAdminAccountsUserIdServerLimit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountServerLimitDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    putApiAdminAccountsUserIdServerLimit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SetAccountServerLimitInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountServerLimitDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    deleteApiAdminAccountsUserIdServerLimit: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AccountServerLimitDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     getApiAdminCapacity: {
         parameters: {
             query?: never;
@@ -4551,6 +6952,361 @@ export interface operations {
             };
         };
     };
+    getApiAdminPriceWatch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        acceptedAt: string | null;
+                        fetchError: string | null;
+                        fx: {
+                            aboveBuffer: boolean;
+                            buffered: number;
+                            date: string | null;
+                            error: string | null;
+                            live: number | null;
+                            used: number;
+                        };
+                        items: {
+                            costCents: number;
+                            field: string;
+                            floor?: number;
+                            id: string;
+                            key: string;
+                            /** @enum {string} */
+                            kind: "plan" | "addon";
+                            margin: number;
+                            paused: boolean;
+                            priceCents: number;
+                            sellable: boolean;
+                            unit: string;
+                            zone: string | null;
+                        }[];
+                        notices: {
+                            [key: string]: number;
+                        };
+                        pending: {
+                            book: components["schemas"]["PriceBook"];
+                            changes: {
+                                field: string;
+                                id: string;
+                                /** @enum {string} */
+                                kind: "plan" | "addon";
+                                newCents: number;
+                                oldCents: number;
+                            }[];
+                            noticesSent: number;
+                            polar: {
+                                attempts: number;
+                                lastError: string | null;
+                                /** @enum {string} */
+                                status: "pending" | "live" | "superseded";
+                                syncedAt: string | null;
+                            };
+                        } | null;
+                        problems: string[];
+                        summary: {
+                            azure?: {
+                                belowFloor: number;
+                                changed: number;
+                                checkedAt: string | null;
+                                error: string | null;
+                                flagged: string[];
+                                pricedAt: string | null;
+                                regions: string[];
+                                sizes: string[];
+                                startupCredit: boolean;
+                                /** @enum {string} */
+                                status: "ok" | "below_floor" | "stale" | "fetch_failed" | "not_run";
+                            };
+                            bookVersion: number;
+                            checkedAt: string | null;
+                            paused: string[];
+                            pendingVersion: number | null;
+                            /** @enum {string} */
+                            status: "ok" | "paused" | "suspect" | "stale" | "fetch_failed" | "not_applicable" | "not_run" | "below_floor";
+                        };
+                        versions: {
+                            book: components["schemas"]["PriceBook"];
+                            changes: {
+                                field: string;
+                                id: string;
+                                /** @enum {string} */
+                                kind: "plan" | "addon";
+                                newCents: number;
+                                oldCents: number;
+                            }[];
+                            noticesSent: number;
+                            polar: {
+                                attempts: number;
+                                lastError: string | null;
+                                /** @enum {string} */
+                                status: "pending" | "live" | "superseded";
+                                syncedAt: string | null;
+                            };
+                        }[];
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiAdminPriceWatchAccept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        summary: {
+                            azure?: {
+                                belowFloor: number;
+                                changed: number;
+                                checkedAt: string | null;
+                                error: string | null;
+                                flagged: string[];
+                                pricedAt: string | null;
+                                regions: string[];
+                                sizes: string[];
+                                startupCredit: boolean;
+                                /** @enum {string} */
+                                status: "ok" | "below_floor" | "stale" | "fetch_failed" | "not_run";
+                            };
+                            bookVersion: number;
+                            checkedAt: string | null;
+                            paused: string[];
+                            pendingVersion: number | null;
+                            /** @enum {string} */
+                            status: "ok" | "paused" | "suspect" | "stale" | "fetch_failed" | "not_applicable" | "not_run" | "below_floor";
+                        };
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiAdminPriceWatchRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        summary: {
+                            azure?: {
+                                belowFloor: number;
+                                changed: number;
+                                checkedAt: string | null;
+                                error: string | null;
+                                flagged: string[];
+                                pricedAt: string | null;
+                                regions: string[];
+                                sizes: string[];
+                                startupCredit: boolean;
+                                /** @enum {string} */
+                                status: "ok" | "below_floor" | "stale" | "fetch_failed" | "not_run";
+                            };
+                            bookVersion: number;
+                            checkedAt: string | null;
+                            paused: string[];
+                            pendingVersion: number | null;
+                            /** @enum {string} */
+                            status: "ok" | "paused" | "suspect" | "stale" | "fetch_failed" | "not_applicable" | "not_run" | "below_floor";
+                        };
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiAdminServers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdminCreateServerInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateServerResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiAdminServersServerIdDetach: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serverId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DetachServerResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiAdminServersServerIdMoved: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                serverId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["MoveAdoptedServerInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["MoveAdoptedServerResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     postApiAdminServersServerIdQuarantine: {
         parameters: {
             query?: never;
@@ -4631,6 +7387,232 @@ export interface operations {
             };
         };
     };
+    postApiAdminServersAdopt: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AdoptServerInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdoptServerResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiAdminServersOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AdminServerOptions"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiAdminStaff: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StaffListDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiAdminStaffUserIdResetTwoStep: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ResetStaffInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ResetStaffResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiAdminUnpaidAccounts: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnpaidAccountsResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiAdminUnpaidAccountsUserIdClear: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                userId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClearUnpaidAccountInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClearUnpaidAccountResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     getApiAdminWaitlist: {
         parameters: {
             query?: never;
@@ -4647,6 +7629,43 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WaitlistResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiAdminXpromoClicks: {
+        parameters: {
+            query?: {
+                days?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["XpromoClickTotalsResponse"];
                 };
             };
             /** @description Error (`ApiError`) */
@@ -4718,6 +7737,41 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["MinecraftVersionsResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiCatalogValue: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ValueStockResponse"];
                 };
             };
             /** @description Error (`ApiError`) */
@@ -4846,6 +7900,119 @@ export interface operations {
             };
         };
     };
+    postApiPartnerServers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PartnerCheckoutInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateServerResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiPartnerServersIdCancel: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartnerSubscriptionResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiPartnerServersIdResume: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PartnerSubscriptionResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     getApiPlansAvailability: {
         parameters: {
             query?: never;
@@ -4931,12 +8098,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description SVG image */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "image/svg+xml": string;
+                };
             };
             /** @description Error (`ApiError`) */
             default: {
@@ -4998,7 +8167,9 @@ export interface operations {
     };
     getApiServers: {
         parameters: {
-            query?: never;
+            query?: {
+                externalRef?: components["schemas"]["ExternalRef"];
+            };
             header?: never;
             path?: never;
             cookie?: never;
@@ -5228,7 +8399,120 @@ export interface operations {
             };
         };
     };
+    postApiServersIdAddonsAddonId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                addonId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GameServerDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    deleteApiServersIdAddonsAddonId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                addonId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GameServerDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     postApiServersIdAi: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description Server-sent event stream */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdBackupStorage: {
         parameters: {
             query?: never;
             header?: never;
@@ -5244,7 +8528,92 @@ export interface operations {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/json": components["schemas"]["BackupStorageDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    patchApiServersIdBackupStorage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateBackupStorageInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupStorageDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    patchApiServersIdBackupStorageBackupsBackupId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                backupId: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["KeepBackupInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupStorageDto"];
+                };
             };
             /** @description Error (`ApiError`) */
             default: {
@@ -5396,7 +8765,7 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description Redirect to a presigned URL */
+            /** @description Redirect to a short-lived presigned URL */
             302: {
                 headers: {
                     [name: string]: unknown;
@@ -5480,6 +8849,84 @@ export interface operations {
                         /** @constant */
                         ok: true;
                     };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdBackupsExclude: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupExcludeResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    putApiServersIdBackupsExclude: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BackupExcludeSettingsInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BackupExcludeResponse"];
                 };
             };
             /** @description Error (`ApiError`) */
@@ -5641,6 +9088,205 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["CrashIncidentsResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdDatapacks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstalledDatapacksResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdDatapacksInstall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstallDatapackInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallDatapackResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdDatapacksProjectsProjectIdVersions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                projectId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ModVersionsResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdDatapacksRemove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["RemoveDatapackInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["RemoveDatapackResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdDatapacksSearch: {
+        parameters: {
+            query?: {
+                limit?: number;
+                offset?: number;
+                query?: string;
+                sort?: components["schemas"]["ModSort"];
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["DatapackSearchResponse"];
                 };
             };
             /** @description Error (`ApiError`) */
@@ -6186,12 +9832,14 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
+            /** @description File download (`Content-Disposition: attachment`) */
             200: {
                 headers: {
                     [name: string]: unknown;
                 };
-                content?: never;
+                content: {
+                    "application/octet-stream": string;
+                };
             };
             /** @description Error (`ApiError`) */
             default: {
@@ -6452,7 +10100,13 @@ export interface operations {
             };
             cookie?: never;
         };
-        requestBody?: never;
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    files: string[];
+                };
+            };
+        };
         responses: {
             /** @description OK */
             200: {
@@ -6779,6 +10433,161 @@ export interface operations {
                         /** @constant */
                         ok: true;
                     };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdMembersTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnershipTransferResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdMembersTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartTransferInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["OwnershipTransferResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    deleteApiServersIdMembersTransfer: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdMembersTransferAccept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["AcceptTransferResponse"];
                 };
             };
             /** @description Error (`ApiError`) */
@@ -7446,6 +11255,166 @@ export interface operations {
             };
         };
     };
+    getApiServersIdPlanAddons: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanAddonsDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    putApiServersIdPlanAddons: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanAddonsApplyInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanAddonsApplyResult"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdPlanAddonsQuote: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PlanAddonsInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PlanAddonsQuote"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdPlanAddonsServers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateExtraServerInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateServerResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     getApiServersIdPlayers: {
         parameters: {
             query?: never;
@@ -7927,6 +11896,410 @@ export interface operations {
             };
         };
     };
+    getApiServersIdSourceMods: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceModsResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdSourceModsAdmins: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SourceAdminsResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    putApiServersIdSourceModsAdmins: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SaveSourceAdminsInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SaveSourceAdminsResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdSourceModsCatalogInstall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstallSourcePluginInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallSourcePluginResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdSourceModsCatalogRemove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InstallSourcePluginInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdSourceModsFrameworkInstall: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["InstallSourceFrameworkResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdSourceModsFrameworkRemove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdSourceModsPluginsRefresh: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        refreshed: boolean;
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdSourceModsPluginsRemove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SourcePluginNameInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdSourceModsPluginsToggle: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ToggleSourcePluginInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     getApiServersIdStats: {
         parameters: {
             query?: never;
@@ -7948,6 +12321,199 @@ export interface operations {
                         state: components["schemas"]["PowerState"] | null;
                         stats: components["schemas"]["Stats"] | null;
                     };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdSteamUpdates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SteamUpdatesDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    patchApiServersIdSteamUpdates: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateSteamSettingsInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SteamUpdatesDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdSteamUpdatesUpdate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["SteamUpdateNowResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdUnresponsive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnresponsiveSettingsDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    putApiServersIdUnresponsive: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UnresponsiveSettingsInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UnresponsiveSettingsDto"];
                 };
             };
             /** @description Error (`ApiError`) */
@@ -8489,6 +13055,85 @@ export interface operations {
                 };
                 content: {
                     "application/json": components["schemas"]["WsTicketResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiXpromo: {
+        parameters: {
+            query: {
+                surface: components["schemas"]["AlchemyXpromoSurface"];
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["XpromoResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiXpromoClicks: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["XpromoClickInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
                 };
             };
             /** @description Error (`ApiError`) */

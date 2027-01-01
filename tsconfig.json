@@ -18,7 +18,10 @@
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "noEmit": true,
-    "types": ["bun"]
+    "types": ["bun"],
+    "paths": {
+      "@alchemy/shared/*": ["./test/shared/*"]
+    }
   },
   "include": ["src", "test", "examples", "tsdown.config.ts"]
 }

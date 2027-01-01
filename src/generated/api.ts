@@ -1071,6 +1071,30 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/public/wake/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Server state behind a wake link
+         * @description Added in API v7.
+         */
+        get: operations["getApiPublicWakeToken"];
+        put?: never;
+        /**
+         * Wake a server with its wake link
+         * @description Added in API v7.
+         */
+        post: operations["postApiPublicWakeToken"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/servers": {
         parameters: {
             query?: never;
@@ -1881,6 +1905,70 @@ export interface paths {
          * @description Requires permission: files.write. Added in API v1.
          */
         post: operations["postApiServersIdFilesUpload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/files/uploads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Start the upload of a large file in parts
+         * @description Requires permission: files.write. Added in API v7.
+         */
+        post: operations["postApiServersIdFilesUploads"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/files/uploads/{uploadId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /**
+         * Upload one part of a large file
+         * @description Requires permission: files.write. Added in API v7.
+         */
+        put: operations["putApiServersIdFilesUploadsUploadId"];
+        post?: never;
+        /**
+         * Cancel an upload in parts
+         * @description Requires permission: files.write. Added in API v7.
+         */
+        delete: operations["deleteApiServersIdFilesUploadsUploadId"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/files/uploads/{uploadId}/finish": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /**
+         * Finish an upload in parts
+         * @description Requires permission: files.write. Added in API v7.
+         */
+        post: operations["postApiServersIdFilesUploadsUploadIdFinish"];
         delete?: never;
         options?: never;
         head?: never;
@@ -2832,7 +2920,7 @@ export interface paths {
         };
         /**
          * Live stats
-         * @description Requires permission: console.read. Added in API v1.
+         * @description Requires any access to the server. Added in API v1.
          */
         get: operations["getApiServersIdStats"];
         put?: never;
@@ -2881,6 +2969,26 @@ export interface paths {
          * @description Requires permission: power. Added in API v7.
          */
         post: operations["postApiServersIdSteamUpdatesUpdate"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/tasks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Long jobs that run or just ended
+         * @description Requires any access to the server. Added in API v7.
+         */
+        get: operations["getApiServersIdTasks"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -2950,6 +3058,34 @@ export interface paths {
          */
         post: operations["postApiServersIdWake"];
         delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/servers/{id}/wake-link": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /**
+         * Wake link of a server
+         * @description Requires permission: settings. Added in API v7.
+         */
+        get: operations["getApiServersIdWakeLink"];
+        put?: never;
+        /**
+         * Create a new wake link (the old one stops working)
+         * @description Requires permission: settings. Added in API v7.
+         */
+        post: operations["postApiServersIdWakeLink"];
+        /**
+         * Turn the wake link off
+         * @description Requires permission: settings. Added in API v7.
+         */
+        delete: operations["deleteApiServersIdWakeLink"];
         options?: never;
         head?: never;
         patch?: never;
@@ -3296,8 +3432,7 @@ export interface components {
             userAgent: string | null;
         };
         AccountAuditQuery: {
-            /** Format: date-time */
-            before?: string;
+            before?: components["schemas"]["AuditCursor"];
             /**
              * @default json
              * @enum {string}
@@ -3333,6 +3468,43 @@ export interface components {
                 name: string;
             };
         };
+        AccountExportAddon: {
+            addonId: string;
+            endedAt: string | null;
+            paidUntil: string | null;
+            /** @enum {string} */
+            payWith: "credits" | "plan" | "usage";
+            quantity: number;
+            serverId: string | null;
+            since: string;
+            status: string;
+        };
+        AccountExportBilling: {
+            addons?: components["schemas"]["AccountExportAddon"][];
+            credits?: components["schemas"]["AccountExportCredits"] | null;
+            customerId: string | null;
+            subscriptions: {
+                currentPeriodEnd: string | null;
+                id: string;
+                serverId: string | null;
+                status: string;
+            }[];
+            unpaidInvoices?: components["schemas"]["AccountExportUnpaidInvoice"][];
+        };
+        AccountExportCredits: {
+            autoTopUp: {
+                consentAt: string | null;
+                enabled: boolean;
+                lastTopUpAt: string | null;
+                monthlyCapCents: number;
+                packId: string;
+                pausedReason: string | null;
+                thresholdCredits: number;
+            } | null;
+            balanceCredits: number | null;
+            balanceReadAt: string | null;
+            charges: components["schemas"]["WalletChargeDto"][];
+        };
         AccountExportDto: {
             account: {
                 createdAt: string;
@@ -3364,16 +3536,9 @@ export interface components {
                 userAgent?: string | null;
                 userId: string | null;
             }[];
+            activityTruncated?: boolean;
             apiKeys: components["schemas"]["ApiKeyDto"][];
-            billing: {
-                customerId: string | null;
-                subscriptions: {
-                    currentPeriodEnd: string | null;
-                    id: string;
-                    serverId: string | null;
-                    status: string;
-                }[];
-            };
+            billing: components["schemas"]["AccountExportBilling"];
             exportedAt: string;
             /** @constant */
             formatVersion: 1;
@@ -3385,7 +3550,19 @@ export interface components {
             }[];
             notificationChannels: components["schemas"]["NotificationChannelDto"][];
             servers: components["schemas"]["GameServerDto"][];
+            sftp?: components["schemas"]["AccountExportSftp"] | null;
             trial: components["schemas"]["TrialStatusDto"];
+        };
+        AccountExportSftp: {
+            createdAt: string;
+            lastUsedAt: string | null;
+            sftpId: string;
+        };
+        AccountExportUnpaidInvoice: {
+            createdAt: string;
+            orderId: string | null;
+            paidAt: string | null;
+            subscriptionId: string;
         };
         AccountPreferencesInput: {
             timeZone: components["schemas"]["TimeZone"] | null;
@@ -3479,6 +3656,10 @@ export interface components {
             type: string;
             userAgent?: string | null;
             userId: string | null;
+        };
+        ActivityQuery: {
+            /** @default 100 */
+            limit?: number;
         };
         /** @enum {string} */
         ActorType: "user" | "api_key" | "schedule" | "waker" | "sftp" | "system";
@@ -3607,6 +3788,7 @@ export interface components {
         ApiKeysResponse: {
             keys: components["schemas"]["ApiKeyDto"][];
         };
+        AuditCursor: string;
         AutoWake: {
             enabled: boolean;
         };
@@ -3870,6 +4052,7 @@ export interface components {
             permissions: components["schemas"]["GrantablePermission"][];
         };
         CreateInviteResponse: {
+            emailed?: boolean;
             invite: components["schemas"]["InviteDto"];
             inviteUrl: string;
         };
@@ -3993,8 +4176,15 @@ export interface components {
         ExtraPortPreset: "bluemap" | "geyser" | "simple-voice-chat";
         /** @enum {string} */
         ExtraPortProtocol: "tcp" | "udp";
+        FileContentResponse: {
+            content: string;
+            revision?: string;
+            size: number;
+        };
         FileEntry: {
             editable: boolean;
+            /** @enum {string} */
+            linkTo?: "file" | "directory";
             mode: string;
             modifiedAt: number;
             name: string;
@@ -4130,6 +4320,10 @@ export interface components {
             outdatedOnly?: boolean;
             serverIds?: string[];
         };
+        FolderQuery: {
+            /** @default  */
+            path?: string;
+        };
         /** @enum {string} */
         FrameworkPackageId: "metamod" | "sourcemod" | "counterstrikesharp";
         FsSearchResult: {
@@ -4152,6 +4346,7 @@ export interface components {
             };
             autoWake?: components["schemas"]["AutoWake"];
             billing: {
+                cancelAtPeriodEnd?: boolean;
                 currentPeriodEnd: string | null;
                 /** @enum {string} */
                 mode: "subscription" | "usage" | "free";
@@ -4294,6 +4489,7 @@ export interface components {
         };
         InstallModInput: {
             projectId: string;
+            replaces?: string;
             /** @default modrinth */
             source?: components["schemas"]["PluginSource"];
             versionId?: string;
@@ -4317,6 +4513,7 @@ export interface components {
             };
         };
         InstallModResponse: {
+            dependencies?: components["schemas"]["RequiredProject"][];
             mod: components["schemas"]["InstalledMod"];
             restartRequired: boolean;
         };
@@ -4437,6 +4634,25 @@ export interface components {
         };
         /** @enum {string} */
         LocationId: "fsn1" | "nbg1" | "hel1" | "ash" | "hil" | "sin" | "southeastasia" | "eastasia" | "malaysiawest" | "indonesiacentral" | "japaneast" | "centralindia" | "australiaeast" | "swedencentral" | "westeurope" | "eastus" | "northcentralus" | "westus2";
+        LongTaskDto: {
+            answer?: {
+                body: string;
+                status: number;
+            };
+            error: string | null;
+            finishedAt: string | null;
+            id: string;
+            startedAt: string;
+            /** @enum {string} */
+            status: "done" | "failed" | "running";
+            title: string;
+        };
+        LongTasksQuery: {
+            task?: string;
+        };
+        LongTasksResponse: {
+            tasks: components["schemas"]["LongTaskDto"][];
+        };
         MaxDelayMinutes: number;
         MemberDto: {
             createdAt: string;
@@ -5017,6 +5233,13 @@ export interface components {
             confirmEmail: string;
             reason?: string;
         };
+        RequiredProject: {
+            /** @constant */
+            dependencyType: "required";
+            projectId: string;
+            title: string;
+            versionId: string | null;
+        };
         ResetStaffInput: {
             reason: string;
         };
@@ -5386,6 +5609,16 @@ export interface components {
             confirmName: string;
             memberId: string;
         };
+        StartUploadInput: {
+            name: string;
+            /** @default  */
+            path?: string;
+            size: number;
+        };
+        StartUploadResponse: {
+            partMaxBytes: number;
+            uploadId: string;
+        };
         Stats: {
             cpuPercent: number;
             diskTotalBytes: number;
@@ -5561,6 +5794,9 @@ export interface components {
             warnAtMinutes?: components["schemas"]["WarnAtMinutes"];
             warnMessage?: components["schemas"]["WarnMessage"];
         };
+        UploadPartQuery: {
+            offset: number;
+        };
         UptimeDay: {
             date: string;
             uptimePct: number | null;
@@ -5610,6 +5846,20 @@ export interface components {
             }[];
             entries: components["schemas"]["WaitlistEntryDto"][];
         };
+        WakeLinkDto: {
+            createdAt: string | null;
+            url: string | null;
+        };
+        WakeLinkStatusDto: {
+            connectAddress: string | null;
+            gameId: components["schemas"]["GameId"];
+            name: string;
+            state: components["schemas"]["PublicServerState"];
+            wake: {
+                available: boolean;
+                requiresTurnstile: boolean;
+            };
+        };
         WakerLoad: {
             assigned: number;
             location: components["schemas"]["LocationId"];
@@ -5617,6 +5867,15 @@ export interface components {
             override: boolean;
             serverId: string;
             zone: string;
+        };
+        WalletChargeDto: {
+            at: string;
+            credits: number;
+            id: string;
+            kind: string;
+            label: string;
+            pending: boolean;
+            serverId: string | null;
         };
         WarnAtMinutes: number[];
         WarnMessage: string;
@@ -5637,6 +5896,17 @@ export interface components {
             active: string | null;
             layout: components["schemas"]["WorldLayout"];
             worlds: components["schemas"]["WorldInfo"][];
+        };
+        WriteFileInput: {
+            content: string;
+            createOnly?: boolean;
+            expectedRevision?: string;
+            path: string;
+        };
+        WriteFileResponse: {
+            /** @constant */
+            ok: true;
+            revision?: string;
         };
         WsTicketInput: {
             serverId: string;
@@ -5817,8 +6087,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -5927,7 +6197,7 @@ export interface operations {
     getApiAccountAudit: {
         parameters: {
             query?: {
-                before?: string;
+                before?: components["schemas"]["AuditCursor"];
                 format?: "json" | "csv";
                 limit?: number;
                 serverId?: string;
@@ -6301,8 +6571,8 @@ export interface operations {
         };
         requestBody?: never;
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -6815,8 +7085,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7203,8 +7473,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7400,8 +7670,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -7903,7 +8173,10 @@ export interface operations {
     postApiPartnerServers: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description 8 to 128 letters, digits, `_`, `-`, `:` or `.`. A repeat with the same key and body creates nothing and answers `200`; with another body it answers `409 idempotency_conflict`. */
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -7913,8 +8186,17 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
+            /** @description Already created by a request with the same key */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateServerResponse"];
+                };
+            };
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8165,6 +8447,84 @@ export interface operations {
             };
         };
     };
+    getApiPublicWakeToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WakeLinkStatusDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiPublicWakeToken: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PublicWakeInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PublicWakeResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     getApiServers: {
         parameters: {
             query?: {
@@ -8207,7 +8567,10 @@ export interface operations {
     postApiServers: {
         parameters: {
             query?: never;
-            header?: never;
+            header?: {
+                /** @description 8 to 128 letters, digits, `_`, `-`, `:` or `.`. A repeat with the same key and body creates nothing and answers `200`; with another body it answers `409 idempotency_conflict`. */
+                "Idempotency-Key"?: string;
+            };
             path?: never;
             cookie?: never;
         };
@@ -8217,8 +8580,17 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
+            /** @description Already created by a request with the same key */
             200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CreateServerResponse"];
+                };
+            };
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -8684,8 +9056,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9358,8 +9730,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -9506,8 +9878,8 @@ export interface operations {
     };
     getApiServersIdFiles: {
         parameters: {
-            query: {
-                path: string;
+            query?: {
+                path?: string;
             };
             header?: never;
             path: {
@@ -9656,10 +10028,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        content: string;
-                        size: number;
-                    };
+                    "application/json": components["schemas"]["FileContentResponse"];
                 };
             };
             /** @description Error (`ApiError`) */
@@ -9690,10 +10059,7 @@ export interface operations {
         };
         requestBody: {
             content: {
-                "application/json": {
-                    content: string;
-                    path: string;
-                };
+                "application/json": components["schemas"]["WriteFileInput"];
             };
         };
         responses: {
@@ -9703,10 +10069,7 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content: {
-                    "application/json": {
-                        /** @constant */
-                        ok: true;
-                    };
+                    "application/json": components["schemas"]["WriteFileResponse"];
                 };
             };
             /** @description Error (`ApiError`) */
@@ -10091,8 +10454,8 @@ export interface operations {
     };
     postApiServersIdFilesUpload: {
         parameters: {
-            query: {
-                path: string;
+            query?: {
+                path?: string;
             };
             header?: never;
             path: {
@@ -10107,6 +10470,177 @@ export interface operations {
                 };
             };
         };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                        uploaded: string[];
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdFilesUploads: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartUploadInput"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StartUploadResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    putApiServersIdFilesUploadsUploadId: {
+        parameters: {
+            query: {
+                offset: number;
+            };
+            header?: never;
+            path: {
+                id: string;
+                uploadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/octet-stream": string;
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    deleteApiServersIdFilesUploadsUploadId: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                uploadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdFilesUploadsUploadIdFinish: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                uploadId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
         responses: {
             /** @description OK */
             200: {
@@ -10385,8 +10919,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -10504,8 +11038,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11067,8 +11601,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11389,8 +11923,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -11556,6 +12090,22 @@ export interface operations {
                     "application/json": {
                         /** @constant */
                         ok: true;
+                        /** @constant */
+                        queued?: "wake";
+                    };
+                };
+            };
+            /** @description The server was asleep: the start wakes it */
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                        /** @constant */
+                        queued?: "wake";
                     };
                 };
             };
@@ -11712,8 +12262,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };
@@ -12455,6 +13005,45 @@ export interface operations {
             };
         };
     };
+    getApiServersIdTasks: {
+        parameters: {
+            query?: {
+                task?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["LongTasksResponse"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
     getApiServersIdUnresponsive: {
         parameters: {
             query?: never;
@@ -12648,9 +13237,122 @@ export interface operations {
             };
         };
     };
-    getApiServersIdWorlds: {
+    getApiServersIdWakeLink: {
         parameters: {
             query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WakeLinkDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    postApiServersIdWakeLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WakeLinkDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    deleteApiServersIdWakeLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WakeLinkDto"];
+                };
+            };
+            /** @description Error (`ApiError`) */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        error: {
+                            code: string;
+                            details?: unknown;
+                            message: string;
+                        };
+                    };
+                };
+            };
+        };
+    };
+    getApiServersIdWorlds: {
+        parameters: {
+            query?: {
+                sizes?: "true" | "false";
+            };
             header?: never;
             path: {
                 id: string;
@@ -13048,8 +13750,8 @@ export interface operations {
             };
         };
         responses: {
-            /** @description OK */
-            200: {
+            /** @description Created */
+            201: {
                 headers: {
                     [name: string]: unknown;
                 };

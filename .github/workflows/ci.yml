@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -24,26 +25,30 @@ jobs:
       # Only GitHub's own actions may run here, so Bun comes from npm.
       - run: npm install --global bun@1.4.5
       - run: bun install
+      - run: bun run lint
       - run: bun run check-types
       - run: bun run test
       - run: bun run build
       - name: Package contents
         run: |
-          npm pack --json > pack.json
-          jq -r '.[0].files[] | "\(.size)\t\(.path)"' pack.json
-          jq -r '.[0] | "\(.filename) packed \(.size) unpacked \(.unpackedSize)"' pack.json
-          if jq -r '.[0].files[].path' pack.json | grep -vE '^(dist/[^/]+\.(mjs|mts|map)|README\.md|LICENSE|package\.json)$'; then
+          npm pack --json > "$RUNNER_TEMP/pack.json"
+          jq -r '.[0].files[] | "\(.size)\t\(.path)"' "$RUNNER_TEMP/pack.json"
+          jq -r '.[0] | "\(.filename) packed \(.size) unpacked \(.unpackedSize)"' "$RUNNER_TEMP/pack.json"
+          if jq -r '.[0].files[].path' "$RUNNER_TEMP/pack.json" | grep -vE '^(dist/[^/]+\.(mjs|mts|map)|README\.md|LICENSE|package\.json)$'; then
             echo "::error::unexpected file in the package"; exit 1
           fi
-      - name: No secret or local path in the package
+      - name: No secret, local path or private import in the package
         run: |
-          if grep -rnoE '(npm_|ghp_|gho_|github_pat_|sk_live_|polar_[a-z]+_)[A-Za-z0-9_]{16,}|/home/runner/|[A-Z]:\\Users' dist README.md package.json; then
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf ./*.tgz -C "$RUNNER_TEMP/unpacked"
+          if grep -rnoE "(npm_|ghp_|gho_|github_pat_|sk_live_|polar_[a-z]+_|agc_)[A-Za-z0-9_]{24,}|PRIVATE KEY-----|/home/runner/|[A-Z]:\\\\Users|(from|import|require\() ?[\"']@alchemy/[a-z/-]+|workspace:\*" "$RUNNER_TEMP/unpacked"; then
             echo "::error::the package holds something it must not"; exit 1
           fi
-      - name: The packed program starts
+      - name: The packed SDK installs, imports and runs in an empty folder
         run: |
-          tgz="$PWD/$(jq -r '.[0].filename' pack.json)"
+          tgz="$(ls "$PWD"/*.tgz)"
           mkdir "$RUNNER_TEMP/try" && cd "$RUNNER_TEMP/try"
-          npm init -y > /dev/null && npm install "$tgz"
-          name="$(jq -r '.bin | keys[0]' "$GITHUB_WORKSPACE/package.json")"
-          npx "$name" --help
+          npm init -y > /dev/null
+          npm install "$tgz"
+          node --input-type=module -e 'import { Alchemy, VERSION } from "@amajorai/alchemy-sdk"; new Alchemy({ apiKey: "agc_x", baseUrl: "https://api.example.com" }); console.log("imported", typeof Alchemy, VERSION ?? "");'
+          npx --no-install alchemy-sdk --help

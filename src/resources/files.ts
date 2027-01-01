@@ -1,11 +1,9 @@
-import type { Operation, RequestOptions, ResponseOf } from "../types";
+import type { RequestOptions } from "../types";
+import type { UploadFile } from "../uploads";
+import { uploadFiles } from "../uploads";
 import { type Body, type Query, Resource } from "./base";
 
-/** A file to upload: its name on the server and its content. */
-export interface UploadFile {
-	data: Blob | ArrayBuffer | Uint8Array<ArrayBuffer> | string;
-	name: string;
-}
+export type { UploadFile } from "../uploads";
 
 export class Files extends Resource {
 	/** Entries of a directory; `""` is the server's data root. */
@@ -120,35 +118,31 @@ export class Files extends Resource {
 		});
 	}
 
-	/** Upload files into the directory `path`. */
-	async upload(
+	/**
+	 * Upload files into the directory `path`, each up to 2 GB. Large files are
+	 * sent in parts. Takes as long as it needs: pass `signal` to end it sooner,
+	 * or `timeoutMs` to limit each request.
+	 */
+	upload(
 		id: string,
 		path: string,
 		files: UploadFile[],
 		options?: RequestOptions
 	) {
-		const form = new FormData();
-		for (const file of files) {
-			const blob =
-				file.data instanceof Blob ? file.data : new Blob([file.data]);
-			form.append("files", blob, file.name);
-		}
-		const response = await this.http.send(
-			"post",
-			"/api/servers/{id}/files/upload",
-			{ ...options, params: { id }, query: { path }, rawBody: form }
-		);
-		return (await response.json()) as ResponseOf<
-			Operation<"/api/servers/{id}/files/upload", "post">
-		>;
+		return uploadFiles(this.http, id, path, files, options);
 	}
 
-	/** Download a file. The answer's `body` is a stream; `.bytes()` reads it all. */
+	/**
+	 * Download a file. The answer's `body` is a stream; `.bytes()` reads it all.
+	 * Reading takes as long as it needs: pass `timeoutMs` to limit the whole
+	 * download, or `signal` to end it.
+	 */
 	download(id: string, path: string, options?: RequestOptions) {
 		return this.http.send("get", "/api/servers/{id}/files/download", {
 			...options,
 			params: { id },
 			query: { path },
+			transfer: true,
 		});
 	}
 }
